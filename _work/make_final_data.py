@@ -1,0 +1,25 @@
+﻿import json, re
+qs = json.load(open(r"d:\sm\_work\nuc_clean.json", encoding="utf-8"))
+lines = []
+lines.append("/* \u0422\u0435\u0441\u0442\u044b \u043f\u043e \u0442\u0435\u043c\u0435 \u00ab\u0421\u0442\u0440\u043e\u0435\u043d\u0438\u0435 \u0438 \u0444\u0443\u043d\u043a\u0446\u0438\u0438 \u043d\u0443\u043a\u043b\u0435\u0438\u043d\u043e\u0432\u044b\u0445 \u043a\u0438\u0441\u043b\u043e\u0442\u00bb.")
+lines.append(" * \u041f\u0440\u0430\u0432\u0438\u043b\u044c\u043d\u044b\u0435 \u043e\u0442\u0432\u0435\u0442\u044b \u0441\u043e\u043e\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0443\u044e\u0442 \u0436\u0451\u043b\u0442\u043e\u0439 \u043f\u043e\u0434\u0441\u0432\u0435\u0442\u043a\u0435 \u0432 \u0438\u0441\u0445\u043e\u0434\u043d\u043e\u043c PDF (\u0441. 26\u201332).")
+lines.append(" * \u041d\u043e\u043c\u0435\u0440\u0430 \u0432 correct \u2014 1-based, \u043a\u0430\u043a \u0432 PDF.")
+lines.append(" */")
+lines.append("const QUESTIONS = [")
+for c in qs:
+    lines.append("  {")
+    lines.append(f"    id: {c['id']},")
+    lines.append(f"    page: {c['page']},")
+    lines.append("    q: " + json.dumps(c["q"], ensure_ascii=False) + ",")
+    lines.append("    options: [")
+    for o in c["options"]:
+        lines.append("      " + json.dumps(o, ensure_ascii=False) + ",")
+    lines.append("    ],")
+    lines.append(f"    correct: [{', '.join(map(str, c['correct']))}],")
+    lines.append("  },")
+lines.append("];")
+lines.append("")
+lines.append("window.QUESTIONS = QUESTIONS;")
+lines.append("")
+open(r"d:\sm\assets\js\questions.js", "w", encoding="utf-8").write("\n".join(lines))
+print("written", len(qs))

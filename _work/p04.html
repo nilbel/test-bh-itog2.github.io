@@ -1,0 +1,59 @@
+<!-- ======================= ТЕСТ ======================= -->
+    <section class="view" id="view-quiz" data-view="quiz" aria-labelledby="q-text" hidden>
+      <div class="quiz-shell">
+        <div class="quiz-topbar">
+          <button class="icon-btn" type="button" data-action="exit-quiz" aria-label="Выйти из теста" title="Выйти">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          </button>
+          <div class="quiz-meta">
+            <span class="mode-pill" id="quiz-mode-pill">Полный тест</span>
+            <span class="quiz-progress-label" id="quiz-progress-label">Вопрос 1 из 35</span>
+          </div>
+          <button class="btn btn-danger-ghost btn-sm" type="button" data-action="finish-quiz" id="finish-btn">Завершить</button>
+        </div>
+
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="quiz-progress">
+          <span class="progress-fill" id="quiz-progress-bar"></span>
+        </div>
+
+        <div class="quiz-stats" aria-live="polite">
+          <span class="quiz-stat is-correct"><span class="dot"></span><strong id="quiz-correct-count">0</strong> верно</span>
+          <span class="quiz-stat is-wrong"><span class="dot"></span><strong id="quiz-wrong-count">0</strong> с ошибкой</span>
+          <span class="quiz-stat is-left"><span class="dot"></span><strong id="quiz-left-count">35</strong> осталось</span>
+          <span class="quiz-mode-hint" id="quiz-mode-hint"></span>
+        </div>
+
+        <article class="question-card card" id="question-card">
+          <div class="q-head">
+            <span class="q-number" id="q-number">127</span>
+            <span class="q-tag" id="q-tag">PDF · с. 26</span>
+            <span class="q-neutral-badge">один или несколько ответов</span>
+          </div>
+          <h2 class="q-text" id="q-text" tabindex="-1">Загрузка вопроса…</h2>
+          <p class="q-hint">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+            Выберите один или несколько вариантов и нажмите «Ответить»
+          </p>
+
+          <div class="options" id="options" role="group" aria-labelledby="q-text"></div>
+
+          <div class="feedback" id="feedback" hidden>
+            <span class="feedback-icon" id="feedback-icon" aria-hidden="true"></span>
+            <div class="feedback-body">
+              <strong id="feedback-title"></strong>
+              <p id="feedback-text"></p>
+              <div class="answer-chips" id="feedback-answers"></div>
+            </div>
+          </div>
+
+          <div class="q-actions">
+            <span class="keyboard-hint">Клавиши <kbd>1</kbd>–<kbd>4</kbd> — выбор, <kbd>Enter</kbd> — ответ</span>
+            <button class="btn btn-primary" type="button" id="submit-btn" data-action="submit-answer" disabled>Ответить</button>
+            <button class="btn btn-primary" type="button" id="next-btn" data-action="next-question" hidden>
+              <span id="next-btn-text">Следующий вопрос</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>

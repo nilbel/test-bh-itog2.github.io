@@ -1,0 +1,53 @@
+<div class="hero-visual" aria-hidden="true">
+          <span class="helix-tag tag-a">A—T</span>
+          <span class="helix-tag tag-b">G≡C</span>
+          <span class="helix-tag tag-c">5′ → 3′</span>
+          <span class="helix-halo"></span>
+          <svg class="helix" viewBox="0 0 300 440" fill="none">
+            <defs>
+              <linearGradient id="helixGrad1" x1="40" y1="0" x2="260" y2="440" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#3ddcae"/><stop offset=".52" stop-color="#7ef0cc"/><stop offset="1" stop-color="#ffdf57"/>
+              </linearGradient>
+              <linearGradient id="helixGrad2" x1="260" y1="0" x2="40" y2="440" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#ffdf57"/><stop offset=".48" stop-color="#3ddcae"/><stop offset="1" stop-color="#2ab7d8"/>
+              </linearGradient>
+            </defs>
+            <path d="M78 16C232 62 232 118 78 164C-76 210-76 266 78 312C232 358 232 400 78 428" stroke="url(#helixGrad1)" stroke-width="7" stroke-linecap="round"/>
+            <path d="M222 16C68 62 68 118 222 164C376 210 376 266 222 312C68 358 68 400 222 428" stroke="url(#helixGrad2)" stroke-width="7" stroke-linecap="round"/>
+            <g stroke="#8cf7d6" stroke-opacity=".52" stroke-width="3.5" stroke-linecap="round">
+              <path d="M96 48 205 60"/><path d="M124 88l58-4"/><path d="M154 127l-18-1"/>
+              <path d="M128 200l54 2"/><path d="M100 240l100-2"/><path d="M122 280l58 2"/>
+              <path d="M154 331l-18 1"/><path d="M124 368l58 4"/><path d="M96 404l105 12"/>
+            </g>
+            <g fill="#ffdf57">
+              <circle cx="78" cy="16" r="5"/><circle cx="78" cy="164" r="4"/><circle cx="78" cy="312" r="4"/><circle cx="78" cy="428" r="5"/>
+            </g>
+            <g fill="#3ddcae">
+              <circle cx="222" cy="16" r="5"/><circle cx="222" cy="164" r="4"/><circle cx="222" cy="312" r="4"/><circle cx="222" cy="428" r="5"/>
+            </g>
+          </svg>
+          <div class="hero-mini-card">
+            <span class="mini-icon">🧬</span>
+            <span><strong>35</strong><small>вопросов из PDF</small></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-grid" aria-label="Статистика">
+        <div class="stat-card card">
+          <span class="stat-icon tone-mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20"/></svg></span>
+          <div><strong id="stat-total">35</strong><span>вопросов в тесте</span></div>
+        </div>
+        <div class="stat-card card">
+          <span class="stat-icon tone-yellow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5"/><path d="M12 17h.01"/><path d="M10.3 3.6 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0Z"/></svg></span>
+          <div><strong id="stat-mistakes">0</strong><span>в проработке</span></div>
+        </div>
+        <div class="stat-card card">
+          <span class="stat-icon tone-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg></span>
+          <div><strong id="stat-best">—</strong><span>лучший результат</span></div>
+        </div>
+        <div class="stat-card card">
+          <span class="stat-icon tone-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span>
+          <div><strong id="stat-attempts">0</strong><span>пройдено попыток</span></div>
+        </div>
+      </div>

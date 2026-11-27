@@ -1,0 +1,58 @@
+<!-- ======================= РЕЗУЛЬТАТ ======================= -->
+    <section class="view" id="view-result" data-view="result" aria-labelledby="result-title" hidden>
+      <div class="result-shell">
+        <div class="result-card card">
+          <div class="result-ring" id="result-ring" style="--value:0">
+            <div class="ring-inner">
+              <strong id="result-percent">0%</strong>
+              <span id="result-ring-label">результат</span>
+            </div>
+          </div>
+          <div class="result-copy">
+            <span class="eyebrow" id="result-eyebrow">Тест завершён</span>
+            <h2 id="result-title">Хорошая работа!</h2>
+            <p id="result-subtitle">Результат сохранён. Ошибки можно сразу отправить в проработку.</p>
+            <div class="result-stats">
+              <div><strong id="result-correct">0</strong><span>верно</span></div>
+              <div><strong id="result-wrong">0</strong><span>с ошибкой</span></div>
+              <div><strong id="result-total">0</strong><span>из всего</span></div>
+            </div>
+            <div class="result-actions">
+              <button class="btn btn-primary" type="button" data-action="start-review" id="result-review-btn">
+                Проработать ошибки <span class="count-badge" id="result-review-count" data-count="0">0</span>
+              </button>
+              <button class="btn btn-ghost" type="button" data-action="retry" id="result-retry-btn">Пройти снова</button>
+              <button class="btn btn-ghost" type="button" data-action="go-home">На главную</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-details card" id="result-details" hidden>
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Разбор</span>
+              <h3 id="result-details-title">Вопросы с ошибками</h3>
+            </div>
+            <span class="count-pill" id="result-details-count">0</span>
+          </div>
+          <div class="mistake-list" id="result-mistakes-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= ОШИБКИ ======================= -->
+    <section class="view" id="view-mistakes" data-view="mistakes" aria-labelledby="mistakes-title" hidden>
+      <div class="mistakes-shell">
+        <div class="page-head">
+          <button class="btn btn-ghost btn-sm back-link" type="button" data-action="go-home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            На главную
+          </button>
+          <span class="eyebrow">Персональная работа</span>
+          <h1 id="mistakes-title">Проработка ошибок</h1>
+          <p>Вопросы, в которых вы ошиблись, собраны здесь. Правильный ответ в режиме проработки убирает вопрос из списка.</p>
+        </div>
+
+        <div id="mistakes-content"></div>
+      </div>
+    </section>
