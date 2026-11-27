@@ -8,6 +8,19 @@
   const STORAGE_KEY = 'bioquiz-nucleic-acids-v1';
   const THEME_KEY = STORAGE_KEY + ':theme';
   const MAX_HISTORY = 30;
+  const QUICK_COUNT = 10;
+  const MODE_LABELS = {
+    test: 'Полный тест',
+    shuffle: 'Перемешанный тест',
+    quick: 'Быстрый тест · 10 вопросов',
+    review: 'Проработка ошибок',
+  };
+  const MODE_RESULT_LABELS = {
+    test: 'Полный тест завершён',
+    shuffle: 'Перемешанный тест завершён',
+    quick: 'Быстрый тест завершён',
+    review: 'Проработка завершена',
+  };
 
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
@@ -85,6 +98,21 @@
   function nowIso() {
     return new Date().toISOString();
   }
+
+  function shuffleArray(values) {
+    const list = values.slice();
+    for (let index = list.length - 1; index > 0; index -= 1) {
+      const randomIndex = Math.floor(Math.random() * (index + 1));
+      const temporary = list[index];
+      list[index] = list[randomIndex];
+      list[randomIndex] = temporary;
+    }
+    return list;
+  }
+
+  function isTestMode(mode) {
+    return mode === 'test' || mode === 'shuffle' || mode === 'quick';
+  }
 /* ---------- Хранилище ---------- */
   function loadState() {
     let raw = null;
@@ -133,7 +161,7 @@
           .slice(0, MAX_HISTORY)
           .map((item) => ({
             date: typeof item.date === 'string' ? item.date : nowIso(),
-            mode: item.mode === 'review' ? 'review' : 'test',
+            mode: ['test', 'shuffle', 'quick', 'review'].includes(item.mode) ? item.mode : 'test',
             correct: Math.max(0, Number(item.correct) || 0),
             total: Math.max(0, Number(item.total) || 0),
             percent: clamp(Math.round(item.percent), 0, 100),
@@ -269,6 +297,7 @@
     window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' });
     if (name === 'home') renderHome();
     if (name === 'mistakes') renderMistakes();
+    if (name === 'qa') renderQa();
   }
 
   function goHome() {
@@ -336,15 +365,38 @@
     };
   }
 
+  function ensureQuestions() {
+    if (QUESTIONS.length) return true;
+    showToast('Вопросы не загрузились. Проверьте файл questions.js', 'error');
+    return false;
+  }
+
   function startTest() {
-    if (!QUESTIONS.length) {
-      showToast('Вопросы не загрузились. Проверьте файл questions.js', 'error');
-      return;
-    }
+    if (!ensureQuestions()) return;
     session = createSession('test', QUESTIONS.map((question) => question.id));
     showView('quiz');
     renderQuestion();
-    announce('Тест начат. Вопрос 127.');
+    announce('Полный тест начат.');
+  }
+
+  function startShuffle() {
+    if (!ensureQuestions()) return;
+    const ids = shuffleArray(QUESTIONS.map((question) => question.id));
+    session = createSession('shuffle', ids);
+    showView('quiz');
+    renderQuestion();
+    announce('Перемешанный тест начат. Вопросы идут в случайном порядке.');
+  }
+
+  function startQuick() {
+    if (!ensureQuestions()) return;
+    const count = Math.min(QUICK_COUNT, QUESTIONS.length);
+    const ids = shuffleArray(QUESTIONS.map((question) => question.id)).slice(0, count);
+    session = createSession('quick', ids);
+    showView('quiz');
+    renderQuestion();
+    showToast(`Экспресс-тест: ${count} ${plural(count, 'вопрос', 'вопроса', 'вопросов')}`, 'info');
+    announce(`Быстрый тест начат. ${count} случайных вопросов.`);
   }
 
   function startReview(ids) {
@@ -384,8 +436,10 @@
     const total = session.ids.length;
     const modePill = $('#quiz-mode-pill');
     if (modePill) {
-      modePill.textContent = session.mode === 'review' ? 'Проработка ошибок' : 'Полный тест';
+      modePill.textContent = MODE_LABELS[session.mode] || 'Тест';
       modePill.classList.toggle('is-review', session.mode === 'review');
+      modePill.classList.toggle('is-shuffle', session.mode === 'shuffle');
+      modePill.classList.toggle('is-express', session.mode === 'quick');
     }
 
     const progressLabel = $('#quiz-progress-label');
@@ -445,9 +499,15 @@
 
     const hint = $('#quiz-mode-hint');
     if (hint) {
-      hint.textContent = session.mode === 'review'
-        ? `В проработке: ${mistakeIds().length}`
-        : '';
+      if (session.mode === 'review') {
+        hint.textContent = `В проработке: ${mistakeIds().length}`;
+      } else if (session.mode === 'quick') {
+        hint.textContent = `Экспресс · ${total} ${plural(total, 'вопрос', 'вопроса', 'вопросов')}`;
+      } else if (session.mode === 'shuffle') {
+        hint.textContent = 'Случайный порядок';
+      } else {
+        hint.textContent = '';
+      }
     }
   }
 
@@ -600,7 +660,7 @@ function nextQuestion() {
     const resolved = session.reviewResolved;
     const wrongAnswers = session.answers.filter((answer) => !answer.correct);
 
-    if (mode === 'test') {
+    if (isTestMode(mode)) {
       state.attempts += 1;
       state.history.unshift({
         date: nowIso(),
@@ -626,7 +686,7 @@ function nextQuestion() {
     session = null;
     showView('result');
 
-    if (mode === 'test' && percent >= 80) celebrate();
+    if (isTestMode(mode) && percent >= 80) celebrate();
     if (mode === 'review' && mistakeIds().length === 0) celebrate();
   }
 /* ---------- Результат ---------- */
@@ -665,8 +725,8 @@ function nextQuestion() {
         }
       }
     } else {
-      if (eyebrow) eyebrow.textContent = 'Полный тест завершён';
-      if (ringLabel) ringLabel.textContent = 'результат';
+      if (eyebrow) eyebrow.textContent = MODE_RESULT_LABELS[result.mode] || 'Тест завершён';
+      if (ringLabel) ringLabel.textContent = result.mode === 'quick' ? 'экспресс' : 'результат';
       if (result.percent >= 90) {
         if (title) title.textContent = 'Превосходно!';
         if (subtitle) subtitle.textContent = `Материал усвоен отлично: ${result.correct} из ${result.total}.${answeredNote}`;
@@ -710,7 +770,17 @@ function nextQuestion() {
     }
 
     const retry = $('#result-retry-btn');
-    if (retry) retry.textContent = result.mode === 'review' ? 'Пройти полный тест' : 'Пройти снова';
+    if (retry) {
+      if (result.mode === 'review') {
+        retry.textContent = 'Пройти полный тест';
+      } else if (result.mode === 'quick') {
+        retry.textContent = 'Ещё 10 вопросов';
+      } else if (result.mode === 'shuffle') {
+        retry.textContent = 'Перемешать снова';
+      } else {
+        retry.textContent = 'Пройти снова';
+      }
+    }
 
     renderResultDetails(result);
   }
@@ -896,6 +966,91 @@ async function clearMistakes() {
     showToast('Список ошибок очищен', 'success');
   }
 
+  /* ---------- Справочник «Вопрос — ответ» ---------- */
+  function qaItemHTML(question) {
+    const answers = question.correct
+      .filter((value) => value >= 1 && value <= question.options.length)
+      .map((value) => `<li><span class="qa-answer-letter">${LETTERS[value - 1]}</span><span>${escapeHtml(question.options[value - 1])}</span></li>`)
+      .join('');
+
+    return `<details class="qa-item">
+      <summary class="qa-summary">
+        <span class="qa-number">№ ${question.id}</span>
+        <span class="qa-question">${escapeHtml(question.q)}</span>
+        <span class="qa-page">с. ${question.page}</span>
+        <span class="qa-chevron" aria-hidden="true"></span>
+      </summary>
+      <div class="qa-answer">
+        <span class="qa-answer-label">Правильный ответ</span>
+        <ul class="qa-answer-list">${answers}</ul>
+      </div>
+    </details>`;
+  }
+
+  function renderQa() {
+    const list = $('#qa-list');
+    if (!list) return;
+
+    if (!QUESTIONS.length) {
+      list.innerHTML = `<div class="empty-state card">
+        <span class="empty-icon">!</span>
+        <h2>Вопросы не загрузились</h2>
+        <p>Проверьте, что файл <code>assets/js/questions.js</code> подключён и не повреждён.</p>
+      </div>`;
+      return;
+    }
+
+    list.innerHTML = QUESTIONS.map(qaItemHTML).join('') + `<div class="qa-empty card" id="qa-empty" hidden>
+      <span class="qa-empty-icon" aria-hidden="true">⌕</span>
+      <h2>Ничего не найдено</h2>
+      <p>Попробуйте другой запрос — поиск работает и по тексту вопроса, и по правильному ответу.</p>
+    </div>`;
+
+    applyQaFilter();
+  }
+
+  function applyQaFilter() {
+    const list = $('#qa-list');
+    const input = $('#qa-search');
+    const progress = $('#qa-progress');
+    const empty = $('#qa-empty');
+    if (!list || !input) return;
+
+    const query = input.value.trim().toLowerCase();
+    let visible = 0;
+
+    $$('.qa-item', list).forEach((item) => {
+      const matches = !query || item.textContent.toLowerCase().includes(query);
+      item.hidden = !matches;
+      if (matches) visible += 1;
+    });
+
+    if (empty) empty.hidden = visible !== 0;
+    if (progress) {
+      progress.textContent = query
+        ? `Найдено ${visible} из ${QUESTIONS.length}`
+        : `${QUESTIONS.length} ${plural(QUESTIONS.length, 'вопрос', 'вопроса', 'вопросов')}`;
+    }
+  }
+
+  function setQaOpen(open) {
+    const list = $('#qa-list');
+    if (!list) return;
+    $$('.qa-item', list).forEach((item) => {
+      item.open = open;
+    });
+  }
+
+  function retryLastMode() {
+    if (lastResultMode === 'shuffle') {
+      startShuffle();
+    } else if (lastResultMode === 'quick') {
+      startQuick();
+    } else {
+      startTest();
+    }
+  }
+
   async function exitQuiz() {
     if (els.body.dataset.view !== 'quiz' || !session) {
       goHome();
@@ -931,14 +1086,29 @@ async function clearMistakes() {
       case 'start-test':
         startTest();
         break;
+      case 'start-shuffle':
+        startShuffle();
+        break;
+      case 'start-quick':
+        startQuick();
+        break;
       case 'open-mistakes':
         showView('mistakes');
+        break;
+      case 'open-qa':
+        showView('qa');
+        break;
+      case 'qa-expand':
+        setQaOpen(true);
+        break;
+      case 'qa-collapse':
+        setQaOpen(false);
         break;
       case 'start-review':
         startReview();
         break;
       case 'retry':
-        startTest();
+        retryLastMode();
         break;
       case 'exit-quiz':
         await exitQuiz();
@@ -970,6 +1140,12 @@ async function clearMistakes() {
         setTheme(next);
         announce(next === 'light' ? 'Включена светлая тема' : 'Включена тёмная тема');
       });
+    }
+
+    const qaSearch = $('#qa-search');
+    if (qaSearch) {
+      qaSearch.addEventListener('input', applyQaFilter);
+      qaSearch.addEventListener('search', applyQaFilter);
     }
 
     if (els.options) {

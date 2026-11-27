@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Тест-тренажёр по биохимии: строение и функции нуклеиновых кислот. 35 вопросов с проверкой ответов и проработкой ошибок.">
+  <meta name="description" content="Тест-тренажёр по биохимии: строение и функции нуклеиновых кислот. 35 вопросов, перемешанный порядок, быстрый тест из 10 вопросов и справочник «вопрос — ответ».">
   <meta name="theme-color" content="#071411">
   <title>BioQuiz — Нуклеиновые кислоты</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1f1b'/%3E%3Cg fill='none' stroke='%233ddcae' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M24 12c0 12 16 12 16 20S24 40 24 52'/%3E%3Cpath d='M40 12c0 12-16 12-16 20s16 8 16 20'/%3E%3Cpath d='M26 21h12M26 43h12M23 32h18' stroke='%23ffdf57'/%3E%3C/g%3E%3C/svg%3E">
@@ -59,7 +59,8 @@
           <p class="lead">
             35 вопросов из методички с мгновенной проверкой. Правильные ответы взяты
             из жёлтой подсветки исходного PDF, а каждая ошибка автоматически попадает
-            в персональную проработку.
+            в персональную проработку. Добавлены перемешанный порядок вопросов,
+            быстрый тест из 10 случайных вопросов и справочник «вопрос — ответ».
           </p>
           <div class="hero-actions">
             <button class="btn btn-primary btn-lg" type="button" data-action="start-test">
@@ -75,6 +76,7 @@
           <ul class="hero-facts">
             <li><span class="fact-icon">✓</span> 35 вопросов · 47 верных ответов</li>
             <li><span class="fact-icon">↻</span> можно перепроходить без ограничений</li>
+            <li><span class="fact-icon">⇄</span> перемешанный порядок и тест из 10 вопросов</li>
           </ul>
         </div>
 <div class="hero-visual" aria-hidden="true">
@@ -166,6 +168,42 @@
             <h3>Честная проверка</h3>
             <p>Не отмечено, сколько верных вариантов. Выбирайте столько, сколько считаете правильными.</p>
             <button class="btn btn-ghost" type="button" data-action="open-mistakes">Мои ошибки <span class="count-badge" id="home-mistakes-badge-2" data-count="0">0</span></button>
+          </div>
+        </article>
+
+        <article class="mode-card card">
+          <span class="mode-icon tone-blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M21 3 9 15"/><path d="M8 7H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/><path d="M7 11h4M7 15h6"/></svg>
+          </span>
+          <div class="mode-body">
+            <span class="mode-kicker">Режим 03 · случайный порядок</span>
+            <h3>Перемешанный тест</h3>
+            <p>Все 35 вопросов, но не по номерам, а в случайном порядке. Не получится запомнить последовательность.</p>
+            <button class="btn btn-primary" type="button" data-action="start-shuffle">Перемешать и пройти <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+
+        <article class="mode-card card">
+          <span class="mode-icon tone-violet">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>
+          </span>
+          <div class="mode-body">
+            <span class="mode-kicker">Режим 04 · экспресс</span>
+            <h3>Быстрый тест · 10 вопросов</h3>
+            <p>10 случайных вопросов со всего теста, тоже вперемешку. Короткая проверка знаний за пару минут.</p>
+            <button class="btn btn-primary" type="button" data-action="start-quick">Пройти 10 вопросов <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+
+        <article class="mode-card card">
+          <span class="mode-icon tone-yellow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20"/><path d="M9 8h7M9 12h5"/></svg>
+          </span>
+          <div class="mode-body">
+            <span class="mode-kicker">Без теста</span>
+            <h3>Вопрос — ответ</h3>
+            <p>Справочник: вопрос и сразу правильный ответ. Без вариантов, выбора и проверок — просто читать и запоминать.</p>
+            <button class="btn btn-soft" type="button" data-action="open-qa">Открыть ответы <span aria-hidden="true">→</span></button>
           </div>
         </article>
       </div>
@@ -311,6 +349,35 @@
         </div>
 
         <div id="mistakes-content"></div>
+      </div>
+    </section>
+
+    <!-- ======================= ВОПРОС — ОТВЕТ ======================= -->
+    <section class="view" id="view-qa" data-view="qa" aria-labelledby="qa-title" hidden>
+      <div class="qa-shell">
+        <div class="page-head">
+          <button class="btn btn-ghost btn-sm back-link" type="button" data-action="go-home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            На главную
+          </button>
+          <span class="eyebrow">Справочник · без теста</span>
+          <h1 id="qa-title">Вопрос — ответ</h1>
+          <p>35 вопросов и правильные ответы в одном списке. Нажмите на вопрос, чтобы раскрыть ответ. Проверок и вариантов здесь нет.</p>
+        </div>
+
+        <div class="qa-toolbar card">
+          <label class="qa-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="qa-search" placeholder="Поиск по вопросу или ответу" autocomplete="off" aria-label="Поиск по вопросам и ответам">
+          </label>
+          <span class="qa-progress" id="qa-progress" aria-live="polite">35 вопросов</span>
+          <div class="qa-toolbar-actions">
+            <button class="btn btn-soft btn-sm" type="button" data-action="qa-expand">Показать ответы</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-action="qa-collapse">Свернуть всё</button>
+          </div>
+        </div>
+
+        <div class="qa-list" id="qa-list"></div>
       </div>
     </section>
 </main>
