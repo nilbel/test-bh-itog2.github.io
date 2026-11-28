@@ -756,7 +756,7 @@ function animateRing(element, target) {
     if (existing) existing.remove();
     const layer = document.createElement('div');
     layer.className = 'confetti-layer';
-    const colors = ['#3ddcae', '#ffdf57', '#67c8ff', '#b59cff', '#5ce6a1'];
+    const colors = ['#2f7fae', '#6db4dc', '#c49a2c', '#4f9b77', '#8580c0'];
     for (let index = 0; index < 46; index += 1) {
       const piece = document.createElement('span');
       piece.className = 'confetti-piece';

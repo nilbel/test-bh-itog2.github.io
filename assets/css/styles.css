@@ -387,6 +387,9 @@ html[data-theme="dark"] .btn-primary { color: #0f171f; }
   font-weight: 700;
 }
 
+.btn-primary .count-badge { background: rgba(255, 255, 255, 0.2); color: #fff; }
+html[data-theme="dark"] .btn-primary .count-badge { background: rgba(15, 23, 31, 0.18); color: #0f171f; }
+
 .count-pill {
   display: inline-grid;
   place-items: center;
@@ -779,7 +782,7 @@ kbd {
 body[data-view="quiz"] .site-footer { display: none; }
 
 /* Toast */
-.toast-stack { position: fixed; right: 16px; bottom: 16px; z-index: 80; display: grid; gap: 7px; width: min(340px, calc(100vw - 32px)); }
+.toast-stack { position: fixed; right: 16px; bottom: 16px; z-index: 80; display: grid; gap: 7px; width: min(340px, calc(100% - 32px)); }
 
 .toast {
   display: flex;
@@ -835,7 +838,6 @@ body[data-view="quiz"] .site-footer { display: none; }
 @media (max-width: 1020px) {
   .hero { grid-template-columns: minmax(0, 1fr) 190px; }
   .mode-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .how-steps { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 860px) {
@@ -858,8 +860,13 @@ body[data-view="quiz"] .site-footer { display: none; }
   .hero-actions .btn { flex: 1 1 100%; }
   .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mode-grid { grid-template-columns: 1fr; }
+  .mode-body .btn { width: 100%; }
   .how-card { padding: 17px; }
+  .how-steps { grid-template-columns: 1fr; }
   .quiz-meta { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .mode-pill { height: 22px; padding: 0 7px; font-size: 9px; }
+  .quiz-topbar .btn { padding: 6px 9px; font-size: 11px; }
+  .quiz-mode-hint { width: 100%; margin-left: 0; }
   .question-card { padding: 18px 15px; }
   .q-neutral-badge { display: none; }
   .q-actions { flex-wrap: wrap; }
@@ -875,15 +882,17 @@ body[data-view="quiz"] .site-footer { display: none; }
   .summary-actions { width: 100%; }
   .summary-actions .btn { flex: 1; }
   .mistake-card { grid-template-columns: auto minmax(0, 1fr); padding: 14px; }
+  .mistake-card .answer-label { flex-basis: 88px; }
   .mistake-card-actions { grid-column: 1 / -1; flex-direction: row; justify-content: flex-end; }
   .qa-toolbar { padding: 10px; }
+  .qa-search input { font-size: 16px; }
   .qa-toolbar-actions { width: 100%; margin-left: 0; }
   .qa-toolbar-actions .btn { flex: 1; }
   .qa-summary { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; padding: 10px 12px; }
   .qa-page { display: none; }
   .qa-answer { padding: 0 12px 12px; }
   .site-footer { width: calc(100% - 24px); flex-direction: column; align-items: flex-start; }
-  .toast-stack { right: 12px; bottom: 12px; width: calc(100vw - 24px); }
+  .toast-stack { right: 12px; bottom: 12px; width: calc(100% - 24px); }
   .modal-card { padding: 18px; }
 }
 
