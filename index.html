@@ -1,41 +1,25 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="dark">
+<html lang="ru" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Тест-тренажёр по биохимии: строение и функции нуклеиновых кислот. 35 вопросов, перемешанный порядок, быстрый тест из 10 вопросов и справочник «вопрос — ответ».">
-  <meta name="theme-color" content="#071411">
+  <meta name="description" content="Тест-тренажёр по биохимии: строение и функции нуклеиновых кислот. 35 вопросов, случайный порядок, экспресс-тест из 10 вопросов и справочник «вопрос — ответ».">
+  <meta name="theme-color" content="#f4f6f8">
   <title>BioQuiz — Нуклеиновые кислоты</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1f1b'/%3E%3Cg fill='none' stroke='%233ddcae' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M24 12c0 12 16 12 16 20S24 40 24 52'/%3E%3Cpath d='M40 12c0 12-16 12-16 20s16 8 16 20'/%3E%3Cpath d='M26 21h12M26 43h12M23 32h18' stroke='%23ffdf57'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231f3a4d'/%3E%3Cpath d='M22 14c0 10 20 10 20 18s-20 8-20 18M42 14c0 10-20 10-20 18s20 8 20 18M24 22h16M24 42h16M20 32h24' fill='none' stroke='%23d8e6ef' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body data-view="home">
-  <div class="page-glow" aria-hidden="true">
-    <span class="orb orb-a"></span>
-    <span class="orb orb-b"></span>
-    <span class="grid-overlay"></span>
-  </div>
-
   <header class="site-header">
     <a class="brand" href="#" data-action="go-home" aria-label="BioQuiz — на главную">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
-          <path d="M8.2 2.5c0 5 7.6 5 7.6 9.5s-7.6 4.5-7.6 9.5"/>
-          <path d="M15.8 2.5c0 5-7.6 5-7.6 9.5s7.6 4.5 7.6 9.5"/>
-          <path d="M9.4 7h5.2M9.4 17h5.2M7.6 12h8.8"/>
-        </svg>
-      </span>
+      <span class="brand-mark" aria-hidden="true">БХ</span>
       <span class="brand-copy">
         <strong>BioQuiz</strong>
         <small>нуклеиновые кислоты</small>
       </span>
     </a>
-
     <div class="header-actions">
       <span class="header-chip" id="header-progress-chip">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-          <path d="M4 19V5M4 19h16"/><path d="M7 15l4-5 3 3 5-7"/>
-        </svg>
         <span id="header-progress-text">Проработка: 0</span>
       </span>
       <button class="icon-btn" type="button" id="theme-toggle" aria-label="Переключить тему" title="Светлая / тёмная тема">
@@ -50,107 +34,62 @@
   </header>
 
   <main id="app">
-    <!-- ======================= ГЛАВНАЯ ======================= -->
     <section class="view" id="view-home" data-view="home" aria-labelledby="home-title">
       <div class="hero card">
         <div class="hero-copy">
-          <span class="eyebrow"><span class="pulse-dot"></span> Биохимия · тест-тренажёр</span>
-          <h1 id="home-title">Строение и функции<br><span class="text-gradient">нуклеиновых кислот</span></h1>
+          <span class="eyebrow">Биохимия · тест-тренажёр</span>
+          <h1 id="home-title">Строение и функции нуклеиновых кислот</h1>
           <p class="lead">
-            35 вопросов из методички с мгновенной проверкой. Правильные ответы взяты
-            из жёлтой подсветки исходного PDF, а каждая ошибка автоматически попадает
-            в персональную проработку. Добавлены перемешанный порядок вопросов,
-            быстрый тест из 10 случайных вопросов и справочник «вопрос — ответ».
+            35 вопросов из методички с мгновенной проверкой. Правильные ответы соответствуют
+            жёлтой подсветке исходного PDF, а ошибки автоматически попадают в проработку.
           </p>
           <div class="hero-actions">
-            <button class="btn btn-primary btn-lg" type="button" data-action="start-test">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z"/></svg>
-              Начать тест
-            </button>
-            <button class="btn btn-soft btn-lg" type="button" data-action="open-mistakes">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3 2"/><path d="M16 3h5v5"/></svg>
-              Проработка ошибок
-              <span class="count-badge" id="home-mistakes-badge" data-count="0">0</span>
+            <button class="btn btn-primary" type="button" data-action="start-test">Начать тест</button>
+            <button class="btn btn-soft" type="button" data-action="open-mistakes">
+              Проработка ошибок <span class="count-badge" id="home-mistakes-badge" data-count="0">0</span>
             </button>
           </div>
           <ul class="hero-facts">
-            <li><span class="fact-icon">✓</span> 35 вопросов · 47 верных ответов</li>
-            <li><span class="fact-icon">↻</span> можно перепроходить без ограничений</li>
-            <li><span class="fact-icon">⇄</span> перемешанный порядок и тест из 10 вопросов</li>
+            <li>35 вопросов · 47 верных ответов</li>
+            <li>4 режима прохождения</li>
+            <li>Справочник «вопрос — ответ»</li>
           </ul>
         </div>
-<div class="hero-visual" aria-hidden="true">
-          <span class="helix-tag tag-a">A—T</span>
-          <span class="helix-tag tag-b">G≡C</span>
-          <span class="helix-tag tag-c">5′ → 3′</span>
-          <span class="helix-halo"></span>
-          <svg class="helix" viewBox="0 0 300 440" fill="none">
-            <defs>
-              <linearGradient id="helixGrad1" x1="40" y1="0" x2="260" y2="440" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#3ddcae"/><stop offset=".52" stop-color="#7ef0cc"/><stop offset="1" stop-color="#ffdf57"/>
-              </linearGradient>
-              <linearGradient id="helixGrad2" x1="260" y1="0" x2="40" y2="440" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#ffdf57"/><stop offset=".48" stop-color="#3ddcae"/><stop offset="1" stop-color="#2ab7d8"/>
-              </linearGradient>
-            </defs>
-            <path d="M78 16C232 62 232 118 78 164C-76 210-76 266 78 312C232 358 232 400 78 428" stroke="url(#helixGrad1)" stroke-width="7" stroke-linecap="round"/>
-            <path d="M222 16C68 62 68 118 222 164C376 210 376 266 222 312C68 358 68 400 222 428" stroke="url(#helixGrad2)" stroke-width="7" stroke-linecap="round"/>
-            <g stroke="#8cf7d6" stroke-opacity=".52" stroke-width="3.5" stroke-linecap="round">
-              <path d="M96 48 205 60"/><path d="M124 88l58-4"/><path d="M154 127l-18-1"/>
-              <path d="M128 200l54 2"/><path d="M100 240l100-2"/><path d="M122 280l58 2"/>
-              <path d="M154 331l-18 1"/><path d="M124 368l58 4"/><path d="M96 404l105 12"/>
-            </g>
-            <g fill="#ffdf57">
-              <circle cx="78" cy="16" r="5"/><circle cx="78" cy="164" r="4"/><circle cx="78" cy="312" r="4"/><circle cx="78" cy="428" r="5"/>
-            </g>
-            <g fill="#3ddcae">
-              <circle cx="222" cy="16" r="5"/><circle cx="222" cy="164" r="4"/><circle cx="222" cy="312" r="4"/><circle cx="222" cy="428" r="5"/>
-            </g>
-          </svg>
-          <div class="hero-mini-card">
-            <span class="mini-icon">🧬</span>
-            <span><strong>35</strong><small>вопросов из PDF</small></span>
-          </div>
-        </div>
+        <aside class="hero-aside" aria-label="Краткая информация">
+          <div class="hero-metric"><strong>35</strong><span>вопросов</span></div>
+          <div class="hero-metric"><strong>47</strong><span>верных ответов</span></div>
+          <div class="hero-metric"><strong>4</strong><span>режима</span></div>
+        </aside>
       </div>
 
       <div class="stats-grid" aria-label="Статистика">
-        <div class="stat-card card">
-          <span class="stat-icon tone-mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20"/></svg></span>
-          <div><strong id="stat-total">35</strong><span>вопросов в тесте</span></div>
-        </div>
-        <div class="stat-card card">
-          <span class="stat-icon tone-yellow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5"/><path d="M12 17h.01"/><path d="M10.3 3.6 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0Z"/></svg></span>
-          <div><strong id="stat-mistakes">0</strong><span>в проработке</span></div>
-        </div>
-        <div class="stat-card card">
-          <span class="stat-icon tone-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg></span>
-          <div><strong id="stat-best">—</strong><span>лучший результат</span></div>
-        </div>
-        <div class="stat-card card">
-          <span class="stat-icon tone-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span>
-          <div><strong id="stat-attempts">0</strong><span>пройдено попыток</span></div>
-        </div>
+        <div class="stat-card card"><strong id="stat-total">35</strong><span>вопросов в тесте</span></div>
+        <div class="stat-card card"><strong id="stat-mistakes">0</strong><span>в проработке</span></div>
+        <div class="stat-card card"><strong id="stat-best">—</strong><span>лучший результат</span></div>
+        <div class="stat-card card"><strong id="stat-attempts">0</strong><span>пройдено попыток</span></div>
       </div>
-<div class="mode-grid">
+
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Режимы</span>
+          <h2>Режимы и разделы</h2>
+        </div>
+        <p>Полный тест, случайная последовательность, экспресс-проверка, проработка ошибок и справочник.</p>
+      </div>
+
+      <div class="mode-grid">
         <article class="mode-card card">
-          <span class="mode-icon tone-mint">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v4M3 5h4M6 17v4M4 19h4"/><path d="m14 4 6 6-9 9H5v-6l9-9Z"/></svg>
-          </span>
+          <span class="mode-index">01</span>
           <div class="mode-body">
-            <span class="mode-kicker">Режим 01</span>
             <h3>Полный тест</h3>
             <p>Все 35 вопросов по порядку. После каждого ответа — проверка и правильные варианты.</p>
-            <button class="btn btn-primary" type="button" data-action="start-test">Пройти тест <span aria-hidden="true">→</span></button>
+            <button class="btn btn-primary" type="button" data-action="start-test">Пройти тест</button>
           </div>
         </article>
 
         <article class="mode-card card">
-          <span class="mode-icon tone-yellow">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/><path d="M12 8v4l3 2"/></svg>
-          </span>
+          <span class="mode-index">02</span>
           <div class="mode-body">
-            <span class="mode-kicker">Режим 02</span>
             <h3>Проработка ошибок</h3>
             <p id="mode-review-text">Здесь появятся вопросы, в которых вы ошиблись. Отвечайте верно — и они исчезнут из списка.</p>
             <button class="btn btn-soft" type="button" data-action="start-review" id="mode-review-btn">
@@ -160,85 +99,68 @@
         </article>
 
         <article class="mode-card card">
-          <span class="mode-icon tone-blue">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v6c0 4.5 3.4 7.6 8 8 4.6-.4 8-3.5 8-8V7l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg>
-          </span>
+          <span class="mode-index">03</span>
           <div class="mode-body">
-            <span class="mode-kicker">Без подсказок</span>
             <h3>Честная проверка</h3>
             <p>Не отмечено, сколько верных вариантов. Выбирайте столько, сколько считаете правильными.</p>
-            <button class="btn btn-ghost" type="button" data-action="open-mistakes">Мои ошибки <span class="count-badge" id="home-mistakes-badge-2" data-count="0">0</span></button>
+            <button class="btn btn-ghost" type="button" data-action="open-mistakes">
+              Мои ошибки <span class="count-badge" id="home-mistakes-badge-2" data-count="0">0</span>
+            </button>
           </div>
         </article>
 
         <article class="mode-card card">
-          <span class="mode-icon tone-blue">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M21 3 9 15"/><path d="M8 7H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/><path d="M7 11h4M7 15h6"/></svg>
-          </span>
+          <span class="mode-index">04</span>
           <div class="mode-body">
-            <span class="mode-kicker">Режим 03 · случайный порядок</span>
             <h3>Перемешанный тест</h3>
-            <p>Все 35 вопросов, но не по номерам, а в случайном порядке. Не получится запомнить последовательность.</p>
-            <button class="btn btn-primary" type="button" data-action="start-shuffle">Перемешать и пройти <span aria-hidden="true">→</span></button>
+            <p>Все 35 вопросов в случайном порядке. Последовательность не запоминается.</p>
+            <button class="btn btn-primary" type="button" data-action="start-shuffle">Перемешать и пройти</button>
           </div>
         </article>
 
         <article class="mode-card card">
-          <span class="mode-icon tone-violet">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>
-          </span>
+          <span class="mode-index">05</span>
           <div class="mode-body">
-            <span class="mode-kicker">Режим 04 · экспресс</span>
             <h3>Быстрый тест · 10 вопросов</h3>
-            <p>10 случайных вопросов со всего теста, тоже вперемешку. Короткая проверка знаний за пару минут.</p>
-            <button class="btn btn-primary" type="button" data-action="start-quick">Пройти 10 вопросов <span aria-hidden="true">→</span></button>
+            <p>10 случайных вопросов со всего теста. Короткая проверка знаний за несколько минут.</p>
+            <button class="btn btn-primary" type="button" data-action="start-quick">Пройти 10 вопросов</button>
           </div>
         </article>
 
         <article class="mode-card card">
-          <span class="mode-icon tone-yellow">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20"/><path d="M9 8h7M9 12h5"/></svg>
-          </span>
+          <span class="mode-index">06</span>
           <div class="mode-body">
-            <span class="mode-kicker">Без теста</span>
             <h3>Вопрос — ответ</h3>
-            <p>Справочник: вопрос и сразу правильный ответ. Без вариантов, выбора и проверок — просто читать и запоминать.</p>
-            <button class="btn btn-soft" type="button" data-action="open-qa">Открыть ответы <span aria-hidden="true">→</span></button>
+            <p>Справочник: вопрос и правильный ответ. Без вариантов, выбора и проверок.</p>
+            <button class="btn btn-soft" type="button" data-action="open-qa">Открыть ответы</button>
           </div>
         </article>
       </div>
 
       <section class="how-card card" aria-labelledby="how-title">
-        <div class="how-head">
-          <span class="eyebrow">Как это работает</span>
-          <h2 id="how-title">Три шага до уверенных знаний</h2>
+        <div class="section-head compact">
+          <div>
+            <span class="eyebrow">Методика</span>
+            <h2 id="how-title">Три шага до уверенных знаний</h2>
+          </div>
         </div>
         <ol class="how-steps">
-          <li>
-            <span class="step-num">01</span>
-            <div><strong>Пройдите тест</strong><p>Отвечайте на вопросы и сразу видьте, какие варианты были верными.</p></div>
-          </li>
-          <li>
-            <span class="step-num">02</span>
-            <div><strong>Разберите ошибки</strong><p>Каждый неверный ответ автоматически попадает в персональный список.</p></div>
-          </li>
-          <li>
-            <span class="step-num">03</span>
-            <div><strong>Закрепите результат</strong><p>Проработайте ошибки: верный ответ убирает вопрос из списка.</p></div>
-          </li>
+          <li><span class="step-num">01</span><div><strong>Пройдите тест</strong><p>Отвечайте на вопросы и сразу видьте правильные варианты.</p></div></li>
+          <li><span class="step-num">02</span><div><strong>Разберите ошибки</strong><p>Каждый неверный ответ попадает в персональный список.</p></div></li>
+          <li><span class="step-num">03</span><div><strong>Закрепите результат</strong><p>Верный ответ в проработке убирает вопрос из списка.</p></div></li>
         </ol>
         <p class="source-note">
           Источник: «Тесты по биохимии с ответами», раздел «Строение и функции нуклеиновых кислот», с. 26–32.
-          Правильные ответы соответствуют жёлтой подсветке в исходном документе. Вопросы 127–161.
+          Вопросы 127–161. Правильные ответы соответствуют жёлтой подсветке в исходном документе.
         </p>
       </section>
     </section>
-<!-- ======================= ТЕСТ ======================= -->
+
     <section class="view" id="view-quiz" data-view="quiz" aria-labelledby="q-text" hidden>
       <div class="quiz-shell">
         <div class="quiz-topbar">
           <button class="icon-btn" type="button" data-action="exit-quiz" aria-label="Выйти из теста" title="Выйти">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
           </button>
           <div class="quiz-meta">
             <span class="mode-pill" id="quiz-mode-pill">Полный тест</span>
@@ -265,10 +187,7 @@
             <span class="q-neutral-badge">один или несколько ответов</span>
           </div>
           <h2 class="q-text" id="q-text" tabindex="-1">Загрузка вопроса…</h2>
-          <p class="q-hint">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
-            Выберите один или несколько вариантов и нажмите «Ответить»
-          </p>
+          <p class="q-hint">Выберите один или несколько вариантов и нажмите «Ответить».</p>
 
           <div class="options" id="options" role="group" aria-labelledby="q-text"></div>
 
@@ -286,13 +205,12 @@
             <button class="btn btn-primary" type="button" id="submit-btn" data-action="submit-answer" disabled>Ответить</button>
             <button class="btn btn-primary" type="button" id="next-btn" data-action="next-question" hidden>
               <span id="next-btn-text">Следующий вопрос</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
             </button>
           </div>
         </article>
       </div>
     </section>
-<!-- ======================= РЕЗУЛЬТАТ ======================= -->
+
     <section class="view" id="view-result" data-view="result" aria-labelledby="result-title" hidden>
       <div class="result-shell">
         <div class="result-card card">
@@ -323,7 +241,7 @@
         </div>
 
         <div class="result-details card" id="result-details" hidden>
-          <div class="section-head">
+          <div class="section-head compact">
             <div>
               <span class="eyebrow">Разбор</span>
               <h3 id="result-details-title">Вопросы с ошибками</h3>
@@ -335,31 +253,22 @@
       </div>
     </section>
 
-    <!-- ======================= ОШИБКИ ======================= -->
     <section class="view" id="view-mistakes" data-view="mistakes" aria-labelledby="mistakes-title" hidden>
       <div class="mistakes-shell">
         <div class="page-head">
-          <button class="btn btn-ghost btn-sm back-link" type="button" data-action="go-home">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
-            На главную
-          </button>
+          <button class="btn btn-ghost btn-sm back-link" type="button" data-action="go-home">На главную</button>
           <span class="eyebrow">Персональная работа</span>
           <h1 id="mistakes-title">Проработка ошибок</h1>
           <p>Вопросы, в которых вы ошиблись, собраны здесь. Правильный ответ в режиме проработки убирает вопрос из списка.</p>
         </div>
-
         <div id="mistakes-content"></div>
       </div>
     </section>
 
-    <!-- ======================= ВОПРОС — ОТВЕТ ======================= -->
     <section class="view" id="view-qa" data-view="qa" aria-labelledby="qa-title" hidden>
       <div class="qa-shell">
         <div class="page-head">
-          <button class="btn btn-ghost btn-sm back-link" type="button" data-action="go-home">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
-            На главную
-          </button>
+          <button class="btn btn-ghost btn-sm back-link" type="button" data-action="go-home">На главную</button>
           <span class="eyebrow">Справочник · без теста</span>
           <h1 id="qa-title">Вопрос — ответ</h1>
           <p>35 вопросов и правильные ответы в одном списке. Нажмите на вопрос, чтобы раскрыть ответ. Проверок и вариантов здесь нет.</p>
@@ -380,16 +289,11 @@
         <div class="qa-list" id="qa-list"></div>
       </div>
     </section>
-</main>
+  </main>
 
   <footer class="site-footer">
-    <div class="footer-brand">
-      <span class="brand-mark small" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M8.2 2.5c0 5 7.6 5 7.6 9.5s-7.6 4.5-7.6 9.5"/><path d="M15.8 2.5c0 5-7.6 5-7.6 9.5s7.6 4.5 7.6 9.5"/><path d="M9.4 7h5.2M9.4 17h5.2M7.6 12h8.8"/></svg>
-      </span>
-      <span><strong>BioQuiz</strong> · тренажёр по биохимии</span>
-    </div>
-    <p>Вопросы 127–161 · раздел «Строение и функции нуклеиновых кислот» · с. 26–32</p>
+    <div class="footer-brand"><strong>BioQuiz</strong><span>тренажёр по биохимии</span></div>
+    <p>Вопросы 127–161 · «Строение и функции нуклеиновых кислот» · с. 26–32</p>
   </footer>
 
   <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="false"></div>

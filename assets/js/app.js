@@ -1,7 +1,5 @@
-/* global QUESTIONS */
 (function () {
   'use strict';
-
   const QUESTIONS = Array.isArray(window.QUESTIONS) ? window.QUESTIONS : [];
   const BY_ID = new Map(QUESTIONS.map((q) => [q.id, q]));
   const LETTERS = ['А', 'Б', 'В', 'Г'];
@@ -21,10 +19,8 @@
     quick: 'Быстрый тест завершён',
     review: 'Проработка завершена',
   };
-
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
-
   const els = {
     views: $$('.view'),
     body: document.body,
@@ -52,27 +48,21 @@
     mistakesContent: $('#mistakes-content'),
     srStatus: $('#sr-status'),
   };
-
   let state = loadState();
   let session = null;
   let lastResultMode = null;
   let modalState = null;
   let lastFocused = null;
-
-  /* ---------- Утилиты ---------- */
   function uniqueSorted(values) {
     return Array.from(new Set(values.map(Number))).sort((a, b) => a - b);
   }
-
   function sameSet(a, b) {
     if (a.length !== b.length) return false;
     return a.every((value, index) => value === b[index]);
   }
-
   function clamp(value, min, max) {
     return Math.min(max, Math.max(min, value));
   }
-
   function plural(number, one, few, many) {
     const mod10 = number % 10;
     const mod100 = number % 100;
@@ -80,7 +70,6 @@
     if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return few;
     return many;
   }
-
   function escapeHtml(value) {
     return String(value).replace(/[&<>"']/g, (char) => ({
       '&': '&amp;',
@@ -90,15 +79,12 @@
       "'": '&#39;',
     }[char]));
   }
-
   function reducedMotion() {
     return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
-
   function nowIso() {
     return new Date().toISOString();
   }
-
   function shuffleArray(values) {
     const list = values.slice();
     for (let index = list.length - 1; index > 0; index -= 1) {
@@ -109,11 +95,9 @@
     }
     return list;
   }
-
   function isTestMode(mode) {
     return mode === 'test' || mode === 'shuffle' || mode === 'quick';
   }
-/* ---------- Хранилище ---------- */
   function loadState() {
     let raw = null;
     try {
@@ -123,11 +107,9 @@
     }
     return normalizeState(raw);
   }
-
   function normalizeState(raw) {
     const data = raw && typeof raw === 'object' ? raw : {};
     const mistakes = {};
-
     if (data.mistakes && typeof data.mistakes === 'object') {
       Object.keys(data.mistakes).forEach((key) => {
         const id = Number(key);
@@ -144,7 +126,6 @@
         };
       });
     }
-
     let best = null;
     if (data.best && Number.isFinite(data.best.percent) && Number.isFinite(data.best.total) && data.best.total > 0) {
       best = {
@@ -154,7 +135,6 @@
         date: typeof data.best.date === 'string' ? data.best.date : nowIso(),
       };
     }
-
     const history = Array.isArray(data.history)
       ? data.history
           .filter((item) => item && Number.isFinite(item.percent))
@@ -167,7 +147,6 @@
             percent: clamp(Math.round(item.percent), 0, 100),
           }))
       : [];
-
     return {
       mistakes,
       best,
@@ -175,15 +154,12 @@
       history,
     };
   }
-
   function saveState() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (error) {
-      /* localStorage может быть недоступен — игра продолжает работать в памяти */
     }
   }
-
   function mistakeIds() {
     return Object.keys(state.mistakes)
       .map(Number)
@@ -194,8 +170,6 @@
         return String(left).localeCompare(String(right)) || a - b;
       });
   }
-
-  /* ---------- Тема ---------- */
   function initTheme() {
     let stored = null;
     try {
@@ -203,23 +177,19 @@
     } catch (error) {
       stored = null;
     }
-    const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-    setTheme(stored === 'light' || stored === 'dark' ? stored : (prefersLight ? 'light' : 'dark'), false);
+    setTheme(stored === 'light' || stored === 'dark' ? stored : 'light', false);
   }
-
   function setTheme(theme, persist = true) {
     document.documentElement.dataset.theme = theme;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'light' ? '#f2f8f5' : '#071411');
+    if (meta) meta.setAttribute('content', theme === 'light' ? '#f3f5f7' : '#0f171f');
     if (persist) {
       try {
         localStorage.setItem(THEME_KEY, theme);
       } catch (error) {
-        /* ignore */
       }
     }
   }
-/* ---------- Модальное окно ---------- */
   function askConfirm(options) {
     const settings = Object.assign({
       title: 'Подтвердите действие',
@@ -229,12 +199,10 @@
       danger: false,
       icon: '!',
     }, options || {});
-
     return new Promise((resolve) => {
       if (modalState) modalState.resolve(false);
       modalState = { resolve };
       lastFocused = document.activeElement;
-
       els.modalTitle.textContent = settings.title;
       els.modalText.textContent = settings.text;
       els.modalConfirm.textContent = settings.confirmText;
@@ -246,7 +214,6 @@
       requestAnimationFrame(() => els.modalConfirm.focus());
     });
   }
-
   function closeModal(result) {
     if (!modalState) return;
     const resolve = modalState.resolve;
@@ -259,8 +226,6 @@
     lastFocused = null;
     resolve(Boolean(result));
   }
-
-  /* ---------- Уведомления ---------- */
   function showToast(message, type = 'info') {
     if (!els.toastStack) return;
     const toast = document.createElement('div');
@@ -268,17 +233,14 @@
     const symbol = type === 'success' ? '✓' : type === 'error' ? '!' : 'i';
     toast.innerHTML = `<span class="toast-icon">${symbol}</span><span>${escapeHtml(message)}</span>`;
     els.toastStack.appendChild(toast);
-
     while (els.toastStack.children.length > 4) {
       els.toastStack.removeChild(els.toastStack.firstElementChild);
     }
-
     window.setTimeout(() => {
       toast.classList.add('is-leaving');
       window.setTimeout(() => toast.remove(), 260);
     }, 3200);
   }
-
   function announce(message) {
     if (!els.srStatus) return;
     els.srStatus.textContent = '';
@@ -286,8 +248,6 @@
       els.srStatus.textContent = message;
     }, 30);
   }
-
-  /* ---------- Экраны ---------- */
   function showView(name) {
     els.body.dataset.view = name;
     els.views.forEach((view) => {
@@ -299,12 +259,10 @@
     if (name === 'mistakes') renderMistakes();
     if (name === 'qa') renderQa();
   }
-
   function goHome() {
     session = null;
     showView('home');
   }
-
   function updateHeader() {
     const label = $('#header-progress-text');
     if (!label) return;
@@ -316,7 +274,6 @@
       label.textContent = `Проработка: ${mistakeIds().length}`;
     }
   }
-
   function setBadges(count) {
     ['home-mistakes-badge', 'home-mistakes-badge-2', 'mode-review-badge', 'result-review-count']
       .forEach((id) => {
@@ -326,11 +283,9 @@
         badge.dataset.count = String(count);
       });
   }
-/* ---------- Главная ---------- */
   function renderHome() {
     const ids = mistakeIds();
     const count = ids.length;
-
     setBadges(count);
     const totalNode = $('#stat-total');
     const mistakesNode = $('#stat-mistakes');
@@ -340,7 +295,6 @@
     if (mistakesNode) mistakesNode.textContent = String(count);
     if (bestNode) bestNode.textContent = state.best ? state.best.percent + '%' : '—';
     if (attemptsNode) attemptsNode.textContent = String(state.attempts);
-
     const reviewText = $('#mode-review-text');
     if (reviewText) {
       reviewText.textContent = count
@@ -349,8 +303,6 @@
     }
     updateHeader();
   }
-
-  /* ---------- Сессия ---------- */
   function createSession(mode, ids) {
     return {
       mode,
@@ -364,13 +316,11 @@
       reviewInitial: mode === 'review' ? ids.length : 0,
     };
   }
-
   function ensureQuestions() {
     if (QUESTIONS.length) return true;
     showToast('Вопросы не загрузились. Проверьте файл questions.js', 'error');
     return false;
   }
-
   function startTest() {
     if (!ensureQuestions()) return;
     session = createSession('test', QUESTIONS.map((question) => question.id));
@@ -378,7 +328,6 @@
     renderQuestion();
     announce('Полный тест начат.');
   }
-
   function startShuffle() {
     if (!ensureQuestions()) return;
     const ids = shuffleArray(QUESTIONS.map((question) => question.id));
@@ -387,7 +336,6 @@
     renderQuestion();
     announce('Перемешанный тест начат. Вопросы идут в случайном порядке.');
   }
-
   function startQuick() {
     if (!ensureQuestions()) return;
     const count = Math.min(QUICK_COUNT, QUESTIONS.length);
@@ -398,20 +346,17 @@
     showToast(`Экспресс-тест: ${count} ${plural(count, 'вопрос', 'вопроса', 'вопросов')}`, 'info');
     announce(`Быстрый тест начат. ${count} случайных вопросов.`);
   }
-
   function startReview(ids) {
     const requested = Array.isArray(ids) ? ids : null;
     const available = mistakeIds();
     const list = requested
       ? requested.filter((id) => state.mistakes[id] && BY_ID.has(id))
       : available;
-
     if (!list.length) {
       showView('mistakes');
       showToast('Список ошибок пуст — сначала пройдите тест', 'info');
       return;
     }
-
     session = createSession('review', list);
     showView('quiz');
     renderQuestion();
@@ -423,16 +368,13 @@
     );
     announce('Проработка ошибок начата.');
   }
-
   function currentQuestion() {
     if (!session) return null;
     return BY_ID.get(session.ids[session.index]) || null;
   }
-/* ---------- Вопрос ---------- */
   function renderQuestion() {
     const question = currentQuestion();
     if (!question || !session) return;
-
     const total = session.ids.length;
     const modePill = $('#quiz-mode-pill');
     if (modePill) {
@@ -441,7 +383,6 @@
       modePill.classList.toggle('is-shuffle', session.mode === 'shuffle');
       modePill.classList.toggle('is-express', session.mode === 'quick');
     }
-
     const progressLabel = $('#quiz-progress-label');
     if (progressLabel) progressLabel.textContent = `Вопрос ${session.index + 1} из ${total}`;
     const number = $('#q-number');
@@ -450,7 +391,6 @@
     if (tag) tag.textContent = `PDF · с. ${question.page}`;
     const text = $('#q-text');
     if (text) text.textContent = question.q;
-
     els.options.innerHTML = question.options.map((option, index) => {
       const value = index + 1;
       return `<button class="option" type="button" data-option="${value}" role="checkbox" aria-checked="false">
@@ -459,7 +399,6 @@
         <span class="option-mark" aria-hidden="true"></span>
       </button>`;
     }).join('');
-
     els.feedback.hidden = true;
     els.feedback.className = 'feedback';
     els.feedbackAnswers.innerHTML = '';
@@ -469,13 +408,11 @@
     if (els.nextBtnText) {
       els.nextBtnText.textContent = session.index === total - 1 ? 'Показать результат' : 'Следующий вопрос';
     }
-
     session.selection.clear();
     session.answered = false;
     updateQuizStats();
     updateHeader();
   }
-
   function updateQuizStats() {
     if (!session) return;
     const total = session.ids.length;
@@ -484,19 +421,16 @@
     const wrong = answered - correct;
     const left = Math.max(0, total - answered);
     const percent = total ? Math.round((answered / total) * 100) : 0;
-
     const correctNode = $('#quiz-correct-count');
     const wrongNode = $('#quiz-wrong-count');
     const leftNode = $('#quiz-left-count');
     if (correctNode) correctNode.textContent = String(correct);
     if (wrongNode) wrongNode.textContent = String(wrong);
     if (leftNode) leftNode.textContent = String(left);
-
     const bar = $('#quiz-progress-bar');
     if (bar) bar.style.width = percent + '%';
     const track = $('#quiz-progress');
     if (track) track.setAttribute('aria-valuenow', String(percent));
-
     const hint = $('#quiz-mode-hint');
     if (hint) {
       if (session.mode === 'review') {
@@ -510,7 +444,6 @@
       }
     }
   }
-
   function toggleOption(value) {
     if (!session || session.answered) return;
     if (session.selection.has(value)) {
@@ -518,7 +451,6 @@
     } else {
       session.selection.add(value);
     }
-
     const button = els.options.querySelector(`[data-option="${value}"]`);
     if (button) {
       const selected = session.selection.has(value);
@@ -533,7 +465,6 @@ function markAnswers(question, selected) {
       const value = Number(button.dataset.option);
       const isSelected = selected.includes(value);
       const isCorrect = question.correct.includes(value);
-
       button.disabled = true;
       button.classList.remove('is-selected');
       if (isCorrect) {
@@ -546,16 +477,13 @@ function markAnswers(question, selected) {
       button.setAttribute('aria-checked', isSelected ? 'true' : 'false');
     });
   }
-
   function showFeedback(question, isCorrect) {
     const chips = question.correct
       .map((value) => `<span class="answer-chip"><b>${LETTERS[value - 1]}.</b> ${escapeHtml(question.options[value - 1])}</span>`)
       .join('');
-
     els.feedback.hidden = false;
     els.feedback.className = 'feedback ' + (isCorrect ? 'is-success' : 'is-error');
     els.feedbackIcon.textContent = isCorrect ? '✓' : '✕';
-
     if (isCorrect) {
       els.feedbackTitle.textContent = session.mode === 'review' ? 'Ошибка отработана!' : 'Верно!';
       els.feedbackText.textContent = session.mode === 'review'
@@ -567,21 +495,16 @@ function markAnswers(question, selected) {
         ? 'Правильные ответы отмечены жёлтым. Вопрос останется в проработке.'
         : 'Правильные ответы отмечены жёлтым. Вопрос добавлен в проработку.';
     }
-
     els.feedbackAnswers.innerHTML = chips;
   }
-
   function submitAnswer() {
     if (!session || session.answered) return;
     const question = currentQuestion();
     if (!question || !session.selection.size) return;
-
     const selected = uniqueSorted(Array.from(session.selection));
     const isCorrect = sameSet(selected, uniqueSorted(question.correct));
-
     session.answered = true;
     session.answers.push({ id: question.id, selected, correct: isCorrect });
-
     if (isCorrect) {
       if (session.mode === 'review' && state.mistakes[question.id]) {
         delete state.mistakes[question.id];
@@ -604,10 +527,8 @@ function markAnswers(question, selected) {
         'error'
       );
     }
-
     markAnswers(question, selected);
     showFeedback(question, isCorrect);
-
     els.submitBtn.hidden = true;
     els.nextBtn.hidden = false;
     els.nextBtn.focus({ preventScroll: true });
@@ -621,7 +542,6 @@ function nextQuestion() {
       finishSession();
       return;
     }
-
     session.index += 1;
     session.answered = false;
     renderQuestion();
@@ -630,12 +550,10 @@ function nextQuestion() {
     const text = $('#q-text');
     if (text) text.focus({ preventScroll: true });
   }
-
   async function requestFinish() {
     if (!session) return;
     const total = session.ids.length;
     const answered = session.answers.length;
-
     if (answered < total) {
       const confirmed = await askConfirm({
         title: 'Завершить тест?',
@@ -648,7 +566,6 @@ function nextQuestion() {
     }
     finishSession();
   }
-
   function finishSession() {
     if (!session) return;
     const total = session.ids.length;
@@ -659,7 +576,6 @@ function nextQuestion() {
     const mode = session.mode;
     const resolved = session.reviewResolved;
     const wrongAnswers = session.answers.filter((answer) => !answer.correct);
-
     if (isTestMode(mode)) {
       state.attempts += 1;
       state.history.unshift({
@@ -680,30 +596,24 @@ function nextQuestion() {
       }
       saveState();
     }
-
     lastResultMode = mode;
     renderResult({ mode, total, answered, correct, wrong, percent, resolved, wrongAnswers });
     session = null;
     showView('result');
-
     if (isTestMode(mode) && percent >= 80) celebrate();
     if (mode === 'review' && mistakeIds().length === 0) celebrate();
   }
-/* ---------- Результат ---------- */
   function renderResult(result) {
     const remaining = mistakeIds().length;
     setBadges(remaining);
-
     const ring = els.resultRing;
     if (ring) {
       ring.dataset.level = result.percent >= 80 ? 'high' : result.percent >= 50 ? 'mid' : 'low';
       ring.style.setProperty('--value', '0%');
       requestAnimationFrame(() => animateRing(ring, result.percent));
     }
-
     const percentNode = $('#result-percent');
     if (percentNode) percentNode.textContent = result.percent + '%';
-
     const eyebrow = $('#result-eyebrow');
     const title = $('#result-title');
     const subtitle = $('#result-subtitle');
@@ -711,7 +621,6 @@ function nextQuestion() {
     const answeredNote = result.answered < result.total
       ? ` Отвечено ${result.answered} из ${result.total}.`
       : '';
-
     if (result.mode === 'review') {
       if (eyebrow) eyebrow.textContent = 'Проработка завершена';
       if (ringLabel) ringLabel.textContent = 'проработано';
@@ -741,21 +650,18 @@ function nextQuestion() {
         if (subtitle) subtitle.textContent = `Верных ответов: ${result.correct} из ${result.total}. Начните с проработки ошибок — там собраны все слабые места.${answeredNote}`;
       }
     }
-
     const correctNode = $('#result-correct');
     const wrongNode = $('#result-wrong');
     const totalNode = $('#result-total');
     if (correctNode) correctNode.textContent = String(result.correct);
     if (wrongNode) wrongNode.textContent = String(result.wrong);
     if (totalNode) totalNode.textContent = String(result.total);
-
     const labels = result.mode === 'review'
       ? ['отработано', 'с ошибкой', 'всего']
       : ['верно', 'с ошибкой', 'из всего'];
     $$('.result-stats > div > span').forEach((span, index) => {
       if (labels[index]) span.textContent = labels[index];
     });
-
     if (els.resultReviewBtn) {
       els.resultReviewBtn.hidden = remaining === 0;
       if (els.resultReviewLabel) {
@@ -768,7 +674,6 @@ function nextQuestion() {
         els.resultReviewCount.dataset.count = String(remaining);
       }
     }
-
     const retry = $('#result-retry-btn');
     if (retry) {
       if (result.mode === 'review') {
@@ -781,23 +686,19 @@ function nextQuestion() {
         retry.textContent = 'Пройти снова';
       }
     }
-
     renderResultDetails(result);
   }
-
   function renderResultDetails(result) {
     const details = $('#result-details');
     const list = $('#result-mistakes-list');
     const count = $('#result-details-count');
     const title = $('#result-details-title');
     if (!details || !list) return;
-
     if (!result.wrongAnswers.length) {
       details.hidden = true;
       list.innerHTML = '';
       return;
     }
-
     details.hidden = false;
     if (title) {
       title.textContent = result.mode === 'review'
@@ -805,7 +706,6 @@ function nextQuestion() {
         : 'Вопросы с ошибками';
     }
     if (count) count.textContent = String(result.wrongAnswers.length);
-
     list.innerHTML = result.wrongAnswers.map((answer) => {
       const question = BY_ID.get(answer.id);
       if (!question) return '';
@@ -827,7 +727,6 @@ function nextQuestion() {
       </article>`;
     }).join('');
   }
-
   function formatAnswers(question, values) {
     if (!values || !values.length) return '—';
     return values
@@ -842,7 +741,6 @@ function animateRing(element, target) {
     }
     const duration = 900;
     let start = null;
-
     function step(timestamp) {
       if (start === null) start = timestamp;
       const progress = Math.min(1, (timestamp - start) / duration);
@@ -852,16 +750,13 @@ function animateRing(element, target) {
     }
     requestAnimationFrame(step);
   }
-
   function celebrate() {
     if (reducedMotion()) return;
     const existing = $('.confetti-layer');
     if (existing) existing.remove();
-
     const layer = document.createElement('div');
     layer.className = 'confetti-layer';
     const colors = ['#3ddcae', '#ffdf57', '#67c8ff', '#b59cff', '#5ce6a1'];
-
     for (let index = 0; index < 46; index += 1) {
       const piece = document.createElement('span');
       piece.className = 'confetti-piece';
@@ -874,18 +769,14 @@ function animateRing(element, target) {
       piece.style.setProperty('--drift', (Math.random() * 240 - 120).toFixed(0) + 'px');
       layer.appendChild(piece);
     }
-
     document.body.appendChild(layer);
     window.setTimeout(() => layer.remove(), 5200);
   }
-
-  /* ---------- Проработка ---------- */
   function renderMistakes() {
     const ids = mistakeIds();
     setBadges(ids.length);
     updateHeader();
     if (!els.mistakesContent) return;
-
     if (!ids.length) {
       els.mistakesContent.innerHTML = `<div class="empty-state card">
         <span class="empty-icon">✓</span>
@@ -898,7 +789,6 @@ function animateRing(element, target) {
       </div>`;
       return;
     }
-
     const cards = ids.map((id) => mistakeCardHTML(id)).join('');
     els.mistakesContent.innerHTML = `<div class="mistakes-summary card">
       <div class="summary-info">
@@ -915,12 +805,10 @@ function animateRing(element, target) {
     </div>
     <div class="mistakes-list">${cards}</div>`;
   }
-
   function mistakeCardHTML(id) {
     const question = BY_ID.get(id);
     const mistake = state.mistakes[id];
     if (!question || !mistake) return '';
-
     return `<article class="mistake-card card">
       <span class="mistake-number">№ ${question.id}</span>
       <div class="mistake-main">
@@ -948,7 +836,6 @@ function animateRing(element, target) {
 async function clearMistakes() {
     const ids = mistakeIds();
     if (!ids.length) return;
-
     const confirmed = await askConfirm({
       title: 'Очистить список?',
       text: `Все ${ids.length} ${plural(ids.length, 'вопрос', 'вопроса', 'вопросов')} будут удалены из проработки. Это действие нельзя отменить.`,
@@ -957,7 +844,6 @@ async function clearMistakes() {
       icon: '⌫',
     });
     if (!confirmed) return;
-
     state.mistakes = {};
     saveState();
     renderMistakes();
@@ -965,14 +851,11 @@ async function clearMistakes() {
     setBadges(0);
     showToast('Список ошибок очищен', 'success');
   }
-
-  /* ---------- Справочник «Вопрос — ответ» ---------- */
   function qaItemHTML(question) {
     const answers = question.correct
       .filter((value) => value >= 1 && value <= question.options.length)
       .map((value) => `<li><span class="qa-answer-letter">${LETTERS[value - 1]}</span><span>${escapeHtml(question.options[value - 1])}</span></li>`)
       .join('');
-
     return `<details class="qa-item">
       <summary class="qa-summary">
         <span class="qa-number">№ ${question.id}</span>
@@ -986,11 +869,9 @@ async function clearMistakes() {
       </div>
     </details>`;
   }
-
   function renderQa() {
     const list = $('#qa-list');
     if (!list) return;
-
     if (!QUESTIONS.length) {
       list.innerHTML = `<div class="empty-state card">
         <span class="empty-icon">!</span>
@@ -999,32 +880,26 @@ async function clearMistakes() {
       </div>`;
       return;
     }
-
     list.innerHTML = QUESTIONS.map(qaItemHTML).join('') + `<div class="qa-empty card" id="qa-empty" hidden>
       <span class="qa-empty-icon" aria-hidden="true">⌕</span>
       <h2>Ничего не найдено</h2>
       <p>Попробуйте другой запрос — поиск работает и по тексту вопроса, и по правильному ответу.</p>
     </div>`;
-
     applyQaFilter();
   }
-
   function applyQaFilter() {
     const list = $('#qa-list');
     const input = $('#qa-search');
     const progress = $('#qa-progress');
     const empty = $('#qa-empty');
     if (!list || !input) return;
-
     const query = input.value.trim().toLowerCase();
     let visible = 0;
-
     $$('.qa-item', list).forEach((item) => {
       const matches = !query || item.textContent.toLowerCase().includes(query);
       item.hidden = !matches;
       if (matches) visible += 1;
     });
-
     if (empty) empty.hidden = visible !== 0;
     if (progress) {
       progress.textContent = query
@@ -1032,7 +907,6 @@ async function clearMistakes() {
         : `${QUESTIONS.length} ${plural(QUESTIONS.length, 'вопрос', 'вопроса', 'вопросов')}`;
     }
   }
-
   function setQaOpen(open) {
     const list = $('#qa-list');
     if (!list) return;
@@ -1040,7 +914,6 @@ async function clearMistakes() {
       item.open = open;
     });
   }
-
   function retryLastMode() {
     if (lastResultMode === 'shuffle') {
       startShuffle();
@@ -1050,13 +923,11 @@ async function clearMistakes() {
       startTest();
     }
   }
-
   async function exitQuiz() {
     if (els.body.dataset.view !== 'quiz' || !session) {
       goHome();
       return;
     }
-
     const answered = session.answers.length;
     const confirmed = await askConfirm({
       title: 'Выйти из теста?',
@@ -1068,12 +939,9 @@ async function clearMistakes() {
       icon: '!',
     });
     if (!confirmed) return;
-
     session = null;
     goHome();
   }
-
-  /* ---------- Действия ---------- */
   async function handleAction(action, element) {
     switch (action) {
       case 'go-home':
@@ -1132,7 +1000,6 @@ async function clearMistakes() {
         break;
     }
   }
-/* ---------- События и запуск ---------- */
   function bindEvents() {
     if (els.themeToggle) {
       els.themeToggle.addEventListener('click', () => {
@@ -1141,13 +1008,11 @@ async function clearMistakes() {
         announce(next === 'light' ? 'Включена светлая тема' : 'Включена тёмная тема');
       });
     }
-
     const qaSearch = $('#qa-search');
     if (qaSearch) {
       qaSearch.addEventListener('input', applyQaFilter);
       qaSearch.addEventListener('search', applyQaFilter);
     }
-
     if (els.options) {
       els.options.addEventListener('click', (event) => {
         const button = event.target.closest('.option');
@@ -1155,7 +1020,6 @@ async function clearMistakes() {
         toggleOption(Number(button.dataset.option));
       });
     }
-
     document.addEventListener('click', (event) => {
       const modalButton = event.target.closest('[data-modal]');
       if (modalButton) {
@@ -1163,17 +1027,14 @@ async function clearMistakes() {
         closeModal(modalButton.dataset.modal === 'confirm');
         return;
       }
-
       const actionElement = event.target.closest('[data-action]');
       if (!actionElement || actionElement.disabled) return;
       if (actionElement.tagName === 'A') event.preventDefault();
-
       handleAction(actionElement.dataset.action, actionElement).catch((error) => {
         console.error(error);
         showToast('Что-то пошло не так. Попробуйте ещё раз.', 'error');
       });
     });
-
     document.addEventListener('keydown', (event) => {
       if (!els.modal.hidden) {
         if (event.key === 'Escape') {
@@ -1182,16 +1043,13 @@ async function clearMistakes() {
         }
         return;
       }
-
       if (els.body.dataset.view !== 'quiz' || !session) return;
       if (event.ctrlKey || event.metaKey || event.altKey) return;
-
       if (event.key === 'Escape') {
         event.preventDefault();
         exitQuiz();
         return;
       }
-
       if (event.key === 'Enter') {
         if (event.target.closest && event.target.closest('.option')) return;
         event.preventDefault();
@@ -1202,7 +1060,6 @@ async function clearMistakes() {
         }
         return;
       }
-
       const optionIndex = ['1', '2', '3', '4'].indexOf(event.key);
       if (optionIndex === -1 || session.answered) return;
       const question = currentQuestion();
@@ -1211,23 +1068,18 @@ async function clearMistakes() {
       toggleOption(optionIndex + 1);
     });
   }
-
   function init() {
     initTheme();
     bindEvents();
-
     if (!QUESTIONS.length) {
       showToast('Файл с вопросами не загрузился. Обновите страницу.', 'error');
     }
-
     renderHome();
     showView('home');
-
     if (window.location.hash === '#mistakes') {
       showView('mistakes');
     }
   }
-
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
   } else {
