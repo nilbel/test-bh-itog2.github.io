@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Тест — Женская половая система. Часть 2. Яйцевод. Матка. Молочная железа</title>
+<style>
+:root{
+  --bg:#f4f6f9; --card:#fff; --line:#d8dce3; --muted:#6b7280; --text:#1f2430;
+  --green:#1b7f3b; --green-bg:#e3f5e7; --green-line:#b9e2c4; --green-dark:#145c2c;
+  --red:#b3261e; --red-bg:#fdecea; --red-line:#f3c0bb;
+  --amber:#8a5a00; --amber-bg:#fff4d6; --amber-line:#ecd28a;
+  --radius:12px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  padding-bottom:96px;
+}
+a{color:inherit}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px}
+
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.head-inner{max-width:920px;margin:0 auto;padding:12px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.brand{min-width:0;flex:1 1 260px}
+h1{font-size:19px;line-height:1.25;margin:0}
+.sub{margin:2px 0 0;color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:4px;background:#eef1f6;border-radius:10px;padding:4px}
+.tab{
+  font:inherit;font-size:14px;font-weight:600;color:#4b5563;background:transparent;border:0;
+  padding:8px 14px;border-radius:8px;cursor:pointer;white-space:nowrap;
+}
+.tab[aria-selected="true"]{background:#fff;color:var(--text);box-shadow:0 1px 3px rgba(16,24,40,.12)}
+.tab:focus-visible,button:focus-visible,.btn:focus-visible{outline:2px solid #2f6fed;outline-offset:2px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  font:inherit;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;
+  border:1px solid var(--line);background:#fff;color:var(--text);
+  padding:9px 14px;border-radius:10px;
+}
+.btn:hover{border-color:#9aa3b2}
+.btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.btn.primary:hover{background:#166b32}
+
+main{padding-top:18px}
+.intro{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px 16px;font-size:14px;color:#3a4150;
+}
+.legend{display:inline-block;background:var(--green-bg);border:1px solid var(--green-line);
+  color:var(--green-dark);border-radius:6px;padding:1px 8px;font-weight:700}
+
+.q{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px 18px;margin:14px 0;
+}
+.q h2{font-size:16px;font-weight:600;line-height:1.4;margin:0 0 12px;display:flex;gap:10px;align-items:baseline}
+.q h2 a{text-decoration:none;color:inherit}
+.num{
+  display:inline-block;flex:0 0 auto;min-width:28px;text-align:center;
+  background:#eef1f6;border-radius:6px;padding:1px 6px;font-size:13px;color:#4b5563;
+}
+.opts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+
+/* варианты в тесте */
+.opt{
+  display:flex;gap:10px;align-items:flex-start;
+  border:1px solid transparent;border-radius:9px;padding:9px 10px;
+  cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;
+}
+.opt:hover{background:#f7f9fc}
+.opt input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.box{
+  flex:0 0 auto;width:20px;height:20px;margin-top:2px;border:2px solid #b8bfcc;border-radius:6px;
+  background:#fff;position:relative;transition:background .12s,border-color .12s;
+}
+.opt input:checked + .box{background:var(--green);border-color:var(--green)}
+.opt input:checked + .box::after{
+  content:"";position:absolute;left:5px;top:1px;width:6px;height:11px;
+  border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);
+}
+.opt input:focus-visible + .box{outline:2px solid #2f6fed;outline-offset:2px}
+.opt .letter{color:var(--muted);flex:0 0 auto}
+.opt .txt{min-width:0}
+
+/* состояния после проверки */
+.opt.is-answer{background:var(--green-bg);border-color:var(--green-line);color:var(--green-dark);font-weight:600}
+.opt.is-answer .letter{color:var(--green)}
+.opt.is-wrong{background:var(--red-bg);border-color:var(--red-line);color:var(--red)}
+.opt.is-wrong .letter{color:var(--red)}
+.opt.is-wrong .txt{text-decoration:line-through}
+.q.judged .opt{cursor:default}
+.q.correct h2 .num{background:var(--green-bg);color:var(--green-dark)}
+.q.partial h2 .num{background:var(--amber-bg);color:var(--amber)}
+.q.wrong h2 .num{background:var(--red-bg);color:var(--red)}
+.q.answered h2 .num{box-shadow:inset 0 0 0 1px #cfd6e2}
+.q.correct{border-color:var(--green-line)}
+.q.wrong{border-color:var(--red-line)}
+
+/* список ответов */
+.answers .opts li{display:flex;gap:6px;align-items:baseline;padding:6px 9px;border-radius:7px;border:1px solid transparent}
+.answers .opts li.ok{background:var(--green-bg);border-color:var(--green-line);color:var(--green-dark);font-weight:600}
+.tick{color:var(--green);font-weight:800}
+
+/* итог */
+.result{
+  display:none;margin:16px 0 4px;padding:16px 18px;border-radius:var(--radius);
+  border:1px solid var(--line);background:var(--card);
+}
+.result.show{display:block}
+.result .score{font-size:22px;font-weight:700;margin:0 0 4px}
+.result .hint{margin:0;color:var(--muted);font-size:14px}
+.result.good{background:var(--green-bg);border-color:var(--green-line)}
+.result.mid{background:var(--amber-bg);border-color:var(--amber-line)}
+.result.bad{background:var(--red-bg);border-color:var(--red-line)}
+
+/* нижняя панель */
+.bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:30;
+  background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
+  border-top:1px solid var(--line);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+}
+.bar-inner{max-width:920px;margin:0 auto;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.progress{flex:1 1 auto;min-width:0}
+.progress-text{font-size:13px;color:var(--muted);margin-bottom:6px}
+.track{height:6px;background:#e6eaf1;border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .15s}
+.bar-actions{display:flex;gap:8px;flex:0 0 auto}
+.bar-actions .btn{padding:10px 16px}
+
+footer{color:var(--muted);font-size:12px;margin:26px 0 10px}
+
+@media (max-width:700px){
+  body{padding-bottom:112px}
+  header{position:static}
+  .head-inner{padding:10px 14px;gap:10px}
+  h1{font-size:17px}
+  .sub{font-size:12px}
+  .tabs{order:3;width:100%}
+  .tab{flex:1;text-align:center;padding:10px 8px}
+  .head-inner > .btn{display:none}
+  .wrap{padding:0 12px}
+  .q{padding:14px;margin:12px 0}
+  .q h2{font-size:15.5px;gap:8px}
+  .opt{padding:11px 8px;font-size:15px}
+  .box{width:22px;height:22px}
+  .bar-inner{flex-direction:column;align-items:stretch;gap:8px}
+  .bar-actions{justify-content:stretch}
+  .bar-actions .btn{flex:1}
+  .progress-text{margin-bottom:4px}
+  .answers .opts li{font-size:14.5px}
+}
+@media (max-width:380px){
+  .opt{font-size:14.5px}
+  .q h2{font-size:15px}
+}
+@media print{
+  body{background:#fff;padding-bottom:0}
+  header,.bar,.tools{display:none!important}
+  .q{break-inside:avoid;page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-inner">
+    <div class="brand">
+      <h1>Женская половая система. Часть 2</h1>
+      <p class="sub">Яйцевод. Матка. Молочная железа · 37 вопросов</p>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Режим">
+      <button class="tab" type="button" role="tab" data-view="test" aria-selected="true">Тест</button>
+      <button class="tab" type="button" role="tab" data-view="answers" aria-selected="false">Ответы</button>
+    </nav>
+    <a class="btn" href="Тест_женская_половая_2.docx" download>Скачать .docx</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="view-test">
+    <div class="intro">
+      Отметьте все правильные варианты и нажмите «Проверить».
+      Зелёным отмечаются верные ответы, красным — ошибочно выбранные.
+      Прогресс сохраняется в этом браузере.
+    </div>
+    <div id="result" class="result" role="status" aria-live="polite"></div>
+    <div id="quiz">
+      <article class="q" data-n="1" data-correct="[1, 2, 3]"><h2><span class="num">1</span>Для строения яйцеводов характерно:</h2><div class="opts"><label class="opt"><input type="checkbox" name="q1" value="0"><span class="box"></span><span class="letter">а)</span><span class="txt">Наличие слизистой, мышечной и адвентициальной оболочек.</span></label><label class="opt"><input type="checkbox" name="q1" value="1"><span class="box"></span><span class="letter">б)</span><span class="txt">Наличие слизистой, мышечной и серозной оболочек.</span></label><label class="opt"><input type="checkbox" name="q1" value="2"><span class="box"></span><span class="letter">в)</span><span class="txt">Мышечная оболочка состоит из 2 слоев гладких миоцитов.</span></label><label class="opt"><input type="checkbox" name="q1" value="3"><span class="box"></span><span class="letter">г)</span><span class="txt">Слизистая оболочка состоит из однослойного призматического эпителия и собственной пластинки.</span></label></div></article><article class="q" data-n="2" data-correct="[2]"><h2><span class="num">2</span>Каким эпителием выстланы яйцеводы?</h2><div class="opts"><label class="opt"><input type="checkbox" name="q2" value="0"><span class="box"></span><span class="letter">а)</span><span class="txt">Многослойным плоским.</span></label><label class="opt"><input type="checkbox" name="q2" value="1"><span class="box"></span><span class="letter">б)</span><span class="txt">Однослойным кубическим.</span></label><label class="opt"><input type="checkbox" name="q2" value="2"><span class="box"></span><span class="letter">в)</span><span class="txt">Однослойным призматическим реснитчатым.</span></label><label class="opt"><input type="checkbox" name="q2" value="3"><span class="box"></span><span class="letter">г)</span><span class="txt">Однослойным плоским.</span></label></div></article><article class="q" data-n="3" data-correct="[0, 1]"><h2><span class="num">3</span>Чем отличается строение ампулы и воронки яйцевода?</h2><div class="opts"><label class="opt"><input type="checkbox" name="q3" value="0"><span class="box"></span><span class="letter">а)</span><span class="txt">Большим диаметром.</span></label><label class="opt"><input type="checkbox" name="q3" value="1"><span class="box"></span><span class="letter">б)</span><span class="txt">Наличием подвижных фимбрий (отростков).</span></label><label class="opt"><input type="checkbox" name="q3" value="2"><span class="box"></span><span class="letter">в)</span><span class="txt">Меньшим просветом.</span></label><label class="opt"><input type="checkbox" name="q3" value="3"><span class="box"></span><span class="letter">г)</span><span class="txt">Отсутствием фимбрий.</span></label></div></article><article class="q" data-n="4" data-correct="[1, 2]"><h2><span class="num">4</span>Какие клетки обнаружены в эпителии яйцеводов?</h2><div class="opts"><label class="opt"><input type="checkbox" name="q4" value="0"><span class="box"></span><span class="letter">а)</span><span class="txt">Базальные.</span></label><label class="opt"><input type="checkbox" name="q4" value="1"><span class="box"></span><span class="letter">б)</span><span class="txt">Реснитчатые.</span></label><label class="opt"><input type="checkbox" name="q4" value="2"><span class="box"></span><span class="letter">в)</span><span class="txt">Секреторные.</span></label><label class="opt"><input type="checkbox" name="q4" value="3"><span class="box"></span><span class="letter">г)</span><span class="txt">Бокаловидные.</span></label></div></article><article class="q" data-n="5" data-correct="[2, 3, 4]"><h2><span class="num">5</span>Какие факторы способствуют продвижению яйцеклетки и зародыша по яйцеводам?</h2><div class="opts"><label class="opt"><input type="checkbox" name="q5" value="0"><span class="box"></span><span class="letter">а)</span><span class="txt">Сила тяжести.</span></label><label class="opt"><input type="checkbox" name="q5" value="1"><span class="box"></span><span class="letter">б)</span><span class="txt">Хемотаксис.</span></label><label class="opt"><input type="checkbox" name="q5" value="2"><span class="box"></span><span class="letter">в)</span><span class="txt">Перистальтические сокращения яйцевода.</span></label><label class="opt"><input type="checkbox" name="q5" value="3"><span class="box"></span><span class="letter">г)</span><span class="txt">Мерцание ресничек эпителия яйцевода.</span></label><label class="opt"><input type="checkbox" name="q5" value="4"><span class="box"></span><span class="letter">д)</span><span class="txt">Ток жидкости в сторону матки.</span></label></div></article><article class="q" data-n="6" data-correct="[2]"><h2><span class="num">6</span>Укажите наружную оболочку яйцеводов:</h2><div class="opts"><label class="opt"><input type="checkbox" name="q6" value="0"><span class="box"></span><span class="letter">а)</span><span class="txt">Белочная.</span></label><label class="opt"><input type="checkbox" name="q6" value="1"><span class="box"></span><span class="letter">б)</span><span class="txt">Адвентициальная.</span></label><label class="opt"><input type="checkbox" name="q6" value="2"><span class="box"></span><span class="letter">в)</span><span class="txt">Серозная.</span></label><label class="opt"><input type="checkbox" name="q6" value="3"><span class="box"></span><span class="letter">г)</span><span class="txt">Мышечная.</span></label></div></article><article class="q" data-n="7" data-correct="[0, 2, 4]"><h2><span class="num">7</span>Для строения матки характерны следующие признаки:</h2><div class="opts"><label class="opt"><input type="checkbox" name="q7" value="0"><span class="box"></span><span class="letter">а)</span><span class="txt">Слоистый орган.</span></label><label class="opt"><input type="checkbox" name="q7" value="1"><span class="box"></span><span class="letter">б)</span><span class="txt">Орган паренхиматозного типа.</span></label><label class="opt"><input type="checkbox" name="q7" value="2"><span class="box"></span><span class="letter">в)</span><span class="txt">Эндометрий состоит из двух слоев.</span></label><label class="opt"><input type="checkbox" name="q7" value="3"><span class="box"></span><span class="letter">г)</span><span class="txt">Имеется подслизистая основа.</span></label><label class="opt"><input type="checkbox" name="q7" value="4"><span class="box"></span><span class="letter">д)</span><span class="txt">Имеются простые трубчатые железы.</span></label></div></article><article class="q" data-n="8" data-correct="[1, 3, 4]"><h2><span class="num">8</span>Для менструальной фазы менструального цикла характерно:</h2><div class="opts"><label class="opt"><input type="checkbox" name="q8" value="0"><span class="box"></span><span class="letter">а)</span><span class="txt">Развитие желтого тела в яичнике.</span></label><label class="opt"><input type="checkbox" name="q8" value="1"><span class="box"></span><span class="letter">б)</span><span class="txt">Резкое падение в крови уровня прогестерона вызывает сокращение спиральных артерий эндометрия.</span></label><label class="opt"><input type="checkbox" name="q8" value="2"><span class="box"></span><span class="letter">в)</span><span class="txt">Происходит отторжение всего эндометрия.</span></label><label class="opt"><input type="checkbox" name="q8" value="3"><span class="box"></span><span class="letter">г)</span><span class="txt">Происходит отторжение функционального слоя эндометрия.</span></label><label class="opt"><input type="checkbox" name="q8" value="4"><span class="box"></span><span class="letter">д)</span><span class="txt">Базальный слой эндометрия сохраняется благодаря кровоснабжению из прямых артерий.</span></label></div></article><article class="q" data-n="9" data-correct="[1, 4]"><h2><span class="num">9</span>Для постменструальной (пролиферативной, фолликулярной) фазы полового цикла характерно:</h2><div class="opts"><label class="opt"><input type="checkbox" name="q9" value="0"><span class="box"></span><span class="letter">а)</span><span class="txt">Десквамация функционального слоя эндометрия.</span></label><label class="opt"><input type="checkbox" name="q9" value="1"><span class="box"></span><span class="letter">б)</span><span class="txt">Восстановление функционального слоя эндометрия.</span></label><label class="opt"><input type="checkbox" name="q9" value="2"><span class="box"></span><span class="letter">в)</span><span class="txt">Наличие желтого тела в яичнике.</span></label><label class="opt"><input type="checkbox" name="q9" value="3"><span class="box"></span><span class="letter">г)</span><span class="txt">Секреция маточных желез.</span></label><label class="opt"><input type="checkbox" name="q9" value="4"><span class="box"></span><span class="letter">д)</span><span class="txt">Рост фолликулов в яичнике.</span></label></div></article><article class="q" data-n="10" data-correct="[0, 2, 3]"><h2><span class="num">10</span>Для  предменструальной (лютеиновой, секреторной)  фазы  менструального цикла характерно:</h2><div class="opts"><label class="opt"><input type="checkbox" name="q10" value="0"><span class="box"></span><span class="letter">а)</span><span class="txt">Расцвет желтого тела в яичнике.</span></label><label class="opt"><input type="checkbox" name="q10" value="1"><span class="box"></span><span class="letter">б)</span><span class="txt">Регресс желтого тела в яичнике.</span></label><label class="opt"><input type="checkbox" name="q10" value="2"><span class="box"></span><span class="letter">в)</span><span class="txt">Резкое увеличение толщины эндометрия, его кровоснабжения и размеров желез.</span></label><label class="opt"><input type="checkbox" name="q10" value="3"><span class="box"></span><span class="letter">г)</span><span class="txt">Секреция маточных желез.</span></label><label class="opt"><input type="checkbox" name="q10" value="4"><span class="box"></span><span class="letter">д)</span><span class="txt">Регенерация функционального слоя эндометрия.</span></label></div></article><article class="q" data-n="11" data-correct="[3]"><h2><span class="num">11</span>В какую фазу менструального цикла эндометрий достигает максимальной толщины?</h2><div class="opts"><label class="opt"><input type="checkbox" name="q11" value="0"><span class="box"></span><span class="letter">а)</span><span class="txt">В менструальную.</span></label><label class="opt"><input type="checkbox" name="q11" value="1"><span class="box"></span><span class="letter">б)</span><span class="txt">В постменструальную.</span></label><label class="opt"><input type="checkbox" name="q11" value="2"><span class="box"></span><span class="letter">в)</span><span class="txt">Раннюю предменструальную.</span></label><label class="opt"><input type="checkbox" name="q11" value="3"><span class="box"></span><span class="letter">г)</span><span class="txt">Позднюю предменструальную, секреторную.</span></label></div></article><article class="q" data-n="12" data-correct="[1]"><h2><span class="num">12</span>Каким эпителием выстлан эндометрий?</h2><div class="opts"><label class="opt"><input type="checkbox" name="q12" value="0"><span class="box"></span><span class="letter">а)</span><span class="txt">Многослойным плоским неороговевающим.</span></label><label class="opt"><input type="checkbox" name="q12" value="1"><span class="box"></span><span class="letter">б)</span><span class="txt">Однослойным призматическим реснитчатым.</span></label><label class="opt"><input type="checkbox" name="q12" value="2"><span class="box"></span><span class="letter">в)</span><span class="txt">Однослойным кубическим.</span></label><label class="opt"><input type="checkbox" name="q12" value="3"><span class="box"></span><span class="letter">г)</span><span class="txt">Каемчатым.</span></label></div></article><article class="q" data-n="13" data-correct="[2]"><h2><span class="num">13</span>В какую фазу менструального цикла железы эндометрия максимально развиты и секретируют?</h2><div class="opts"><label class="opt"><input type="checkbox" name="q13" value="0"><span class="box"></span><span class="letter">а)</span><span class="txt">Менструальную.</span></label><label class="opt"><input type="checkbox" name="q13" value="1"><span class="box"></span><span class="letter">б)</span><span class="txt">Позднюю постменструальную.</span></label><label class="opt"><input type="checkbox" name="q13" value="2"><span class="box"></span><span class="letter">в)</span><span class="txt">Позднюю предменструальную.</span></label><label class="opt"><input type="checkbox" name="q13" value="3"><span class="box"></span><span class="letter">г)</span><span class="txt">Раннюю предменструальную.</span></label></div></article><article class="q" data-n="14" data-correct="[1, 2, 3, 4]"><h2><span class="num">14</span>Что является причиной начала менструации?</h2><div class="opts"><label class="opt"><input type="checkbox" name="q14" value="0"><span class="box"></span><span class="letter">а)</span><span class="txt">Прекращение роста фолликулов и выделения эстрогенов.</span></label><label class="opt"><input type="checkbox" name="q14" value="1"><span class="box"></span><span class="letter">б)</span><span class="txt">Гибель желтого тела и прекращение выделения им прогестерона.</span></label><label class="opt"><input type="checkbox" name="q14" value="2"><span class="box"></span><span class="letter">в)</span><span class="txt">Спазм спиральных артерий эндометрия.</span></label><label class="opt"><input type="checkbox" name="q14" value="3"><span class="box"></span><span class="letter">г)</span><span class="txt">Прекращение выделения лютеинизирующего гормона гипофиза.</span></label><label class="opt"><input type="checkbox" name="q14" value="4"><span class="box"></span><span class="letter">д)</span><span class="txt">Прекращение секреции лю-либерина в гипоталамусе.</span></label></div></article><article class="q" data-n="15" data-correct="[1]"><h2><span class="num">15</span>Недостаточное количество какого гормона даёт начало менструальной фазе?</h2><div class="opts"><label class="opt"><input type="checkbox" name="q15" value="0"><span class="box"></span><span class="letter">а)</span><span class="txt">Окситоцина.</span></label><label class="opt"><input type="checkbox" name="q15" value="1"><span class="box"></span><span class="letter">б)</span><span class="txt">Прогестерона.</span></label><label class="opt"><input type="checkbox" name="q15" value="2"><span class="box"></span><span class="letter">в)</span><span class="txt">Эстрогенов.</span></label><label class="opt"><input type="checkbox" name="q15" value="3"><span class="box"></span><span class="letter">г)</span><span class="txt">Простогландинов.</span></label></div></article><article class="q" data-n="16" data-correct="[0]"><h2><span class="num">16</span>Какая оболочка матки участвует в формировании плаценты?</h2><div class="opts"><label class="opt"><input type="checkbox" name="q16" value="0"><span class="box"></span><span class="letter">а)</span><span class="txt">Эндометрий.</span></label><label class="opt"><input type="checkbox" name="q16" value="1"><span class="box"></span><span class="letter">б)</span><span class="txt">Периметрий.</span></label><label class="opt"><input type="checkbox" name="q16" value="2"><span class="box"></span><span class="letter">в)</span><span class="txt">Миометрий.</span></label><label class="opt"><input type="checkbox" name="q16" value="3"><span class="box"></span><span class="letter">г)</span><span class="txt">Все три оболочки.</span></label><label class="opt"><input type="checkbox" name="q16" value="4"><span class="box"></span><span class="letter">д)</span><span class="txt">Эндометрий и миометрий.</span></label></div></article><article class="q" data-n="17" data-correct="[2]"><h2><span class="num">17</span>В какие дни менструального цикла в яичнике наступает овуляция?</h2><div class="opts"><label class="opt"><input type="checkbox" name="q17" value="0"><span class="box"></span><span class="letter">а)</span><span class="txt">С 3-го  по 5 –й день.</span></label><label class="opt"><input type="checkbox" name="q17" value="1"><span class="box"></span><span class="letter">б)</span><span class="txt">С 7-го по 10-й день.</span></label><label class="opt"><input type="checkbox" name="q17" value="2"><span class="box"></span><span class="letter">в)</span><span class="txt">С 12-го по 17 день.</span></label><label class="opt"><input type="checkbox" name="q17" value="3"><span class="box"></span><span class="letter">г)</span><span class="txt">С 24-го по 28-й день.</span></label></div></article><article class="q" data-n="18" data-correct="[2]"><h2><span class="num">18</span>На какие сутки цикла растущий фолликул достигает стадии зрелого (третичного) фолликула?</h2><div class="opts"><label class="opt"><input type="checkbox" name="q18" value="0"><span class="box"></span><span class="letter">а)</span><span class="txt">К 7-м суткам.</span></label><label class="opt"><input type="checkbox" name="q18" value="1"><span class="box"></span><span class="letter">б)</span><span class="txt">К 10-м суткам.</span></label><label class="opt"><input type="checkbox" name="q18" value="2"><span class="box"></span><span class="letter">в)</span><span class="txt">К 14-м суткам.</span></label><label class="opt"><input type="checkbox" name="q18" value="3"><span class="box"></span><span class="letter">г)</span><span class="txt">К 20-м суткам.</span></label><label class="opt"><input type="checkbox" name="q18" value="4"><span class="box"></span><span class="letter">д)</span><span class="txt">К 28-м суткам.</span></label></div></article><article class="q" data-n="19" data-correct="[1]"><h2><span class="num">19</span>На какую оболочку матки преимущественно действует прогестерон?</h2><div class="opts"><label class="opt"><input type="checkbox" name="q19" value="0"><span class="box"></span><span class="letter">а)</span><span class="txt">Мышечную.</span></label><label class="opt"><input type="checkbox" name="q19" value="1"><span class="box"></span><span class="letter">б)</span><span class="txt">Слизистую.</span></label><label class="opt"><input type="checkbox" name="q19" value="2"><span class="box"></span><span class="letter">в)</span><span class="txt">Серозную.</span></label></div></article><article class="q" data-n="20" data-correct="[2]"><h2><span class="num">20</span>Какой гормон угнетает рост новых фолликулов в предменструальную фазу?</h2><div class="opts"><label class="opt"><input type="checkbox" name="q20" value="0"><span class="box"></span><span class="letter">а)</span><span class="txt">Эстрадиол.</span></label><label class="opt"><input type="checkbox" name="q20" value="1"><span class="box"></span><span class="letter">б)</span><span class="txt">Фолликулостимулирующий гормон.</span></label><label class="opt"><input type="checkbox" name="q20" value="2"><span class="box"></span><span class="letter">в)</span><span class="txt">Прогестерон.</span></label><label class="opt"><input type="checkbox" name="q20" value="3"><span class="box"></span><span class="letter">г)</span><span class="txt">Пролактин.</span></label></div></article><article class="q" data-n="21" data-correct="[3]"><h2><span class="num">21</span>Какой гормон стимулирует сокращение матки во время родов?</h2><div class="opts"><label class="opt"><input type="checkbox" name="q21" value="0"><span class="box"></span><span class="letter">а)</span><span class="txt">Эстрадиол.</span></label><label class="opt"><input type="checkbox" name="q21" value="1"><span class="box"></span><span class="letter">б)</span><span class="txt">Прогестерон.</span></label><label class="opt"><input type="checkbox" name="q21" value="2"><span class="box"></span><span class="letter">в)</span><span class="txt">Лютеотропный гормон.</span></label><label class="opt"><input type="checkbox" name="q21" value="3"><span class="box"></span><span class="letter">г)</span><span class="txt">Окситоцин.</span></label></div></article><article class="q" data-n="22" data-correct="[1, 2]"><h2><span class="num">22</span>Какие гормоны яичников регулируют менструальный цикл?</h2><div class="opts"><label class="opt"><input type="checkbox" name="q22" value="0"><span class="box"></span><span class="letter">а)</span><span class="txt">Лактотропный.</span></label><label class="opt"><input type="checkbox" name="q22" value="1"><span class="box"></span><span class="letter">б)</span><span class="txt">Эстрогены.</span></label><label class="opt"><input type="checkbox" name="q22" value="2"><span class="box"></span><span class="letter">в)</span><span class="txt">Прогестерон.</span></label><label class="opt"><input type="checkbox" name="q22" value="3"><span class="box"></span><span class="letter">г)</span><span class="txt">Фолликулостимулирующий.</span></label></div></article><article class="q" data-n="23" data-correct="[1]"><h2><span class="num">23</span>Где находятся высший овуляторный центр?</h2><div class="opts"><label class="opt"><input type="checkbox" name="q23" value="0"><span class="box"></span><span class="letter">а)</span><span class="txt">В аркуатном и вентромедиальных ядрах гипоталамуса.</span></label><label class="opt"><input type="checkbox" name="q23" value="1"><span class="box"></span><span class="letter">б)</span><span class="txt">В преоптической области гипоталамуса.</span></label><label class="opt"><input type="checkbox" name="q23" value="2"><span class="box"></span><span class="letter">в)</span><span class="txt">В мозжечке.</span></label><label class="opt"><input type="checkbox" name="q23" value="3"><span class="box"></span><span class="letter">г)</span><span class="txt">В промежуточной доле гипофиза.</span></label></div></article><article class="q" data-n="24" data-correct="[2]"><h2><span class="num">24</span>Какие гормоны стимулируют восстановление эндометрия в постменструальный период?</h2><div class="opts"><label class="opt"><input type="checkbox" name="q24" value="0"><span class="box"></span><span class="letter">а)</span><span class="txt">Прогестерон.</span></label><label class="opt"><input type="checkbox" name="q24" value="1"><span class="box"></span><span class="letter">б)</span><span class="txt">Фолликулостимулирующий.</span></label><label class="opt"><input type="checkbox" name="q24" value="2"><span class="box"></span><span class="letter">в)</span><span class="txt">Эстрогены.</span></label><label class="opt"><input type="checkbox" name="q24" value="3"><span class="box"></span><span class="letter">г)</span><span class="txt">Лютеинизирующий.</span></label></div></article><article class="q" data-n="25" data-correct="[2]"><h2><span class="num">25</span>Под действием какого гормона происходит гипертрофия эндометрия в предменструальную фазу?</h2><div class="opts"><label class="opt"><input type="checkbox" name="q25" value="0"><span class="box"></span><span class="letter">а)</span><span class="txt">Фолликулостимулирующего.</span></label><label class="opt"><input type="checkbox" name="q25" value="1"><span class="box"></span><span class="letter">б)</span><span class="txt">Эстрогенов.</span></label><label class="opt"><input type="checkbox" name="q25" value="2"><span class="box"></span><span class="letter">в)</span><span class="txt">Прогестерона.</span></label><label class="opt"><input type="checkbox" name="q25" value="3"><span class="box"></span><span class="letter">г)</span><span class="txt">Эстрадиола.</span></label></div></article><article class="q" data-n="26" data-correct="[2]"><h2><span class="num">26</span>Как построено влагалище?</h2><div class="opts"><label class="opt"><input type="checkbox" name="q26" value="0"><span class="box"></span><span class="letter">а)</span><span class="txt">Это слоистый орган.</span></label><label class="opt"><input type="checkbox" name="q26" value="1"><span class="box"></span><span class="letter">б)</span><span class="txt">Это паренхиматозный орган.</span></label><label class="opt"><input type="checkbox" name="q26" value="2"><span class="box"></span><span class="letter">в)</span><span class="txt">Состоит из слизистой, мышечной и адвентициальной оболочек.</span></label><label class="opt"><input type="checkbox" name="q26" value="3"><span class="box"></span><span class="letter">г)</span><span class="txt">Состоит из слизистой, мышечной и серозной оболочек.</span></label></div></article><article class="q" data-n="27" data-correct="[1]"><h2><span class="num">27</span>Каким эпителием выстлано влагалище?</h2><div class="opts"><label class="opt"><input type="checkbox" name="q27" value="0"><span class="box"></span><span class="letter">а)</span><span class="txt">Многослойным плоским ороговевающим.</span></label><label class="opt"><input type="checkbox" name="q27" value="1"><span class="box"></span><span class="letter">б)</span><span class="txt">Многослойным плоским неороговевающим.</span></label><label class="opt"><input type="checkbox" name="q27" value="2"><span class="box"></span><span class="letter">в)</span><span class="txt">Однослойным призматическим.</span></label><label class="opt"><input type="checkbox" name="q27" value="3"><span class="box"></span><span class="letter">г)</span><span class="txt">Многорядным мерцательным.</span></label></div></article><article class="q" data-n="28" data-correct="[2]"><h2><span class="num">28</span>Из чего развивается эпителий молочной железы?</h2><div class="opts"><label class="opt"><input type="checkbox" name="q28" value="0"><span class="box"></span><span class="letter">а)</span><span class="txt">Из энтодермы.</span></label><label class="opt"><input type="checkbox" name="q28" value="1"><span class="box"></span><span class="letter">б)</span><span class="txt">Сегментных ножек мезодермы.</span></label><label class="opt"><input type="checkbox" name="q28" value="2"><span class="box"></span><span class="letter">в)</span><span class="txt">Кожной эктодермы.</span></label><label class="opt"><input type="checkbox" name="q28" value="3"><span class="box"></span><span class="letter">г)</span><span class="txt">Париетального листка спланхнотома.</span></label></div></article><article class="q" data-n="29" data-correct="[1]"><h2><span class="num">29</span>Каким органом по плану строения является молочная железа?</h2><div class="opts"><label class="opt"><input type="checkbox" name="q29" value="0"><span class="box"></span><span class="letter">а)</span><span class="txt">Слоистым.</span></label><label class="opt"><input type="checkbox" name="q29" value="1"><span class="box"></span><span class="letter">б)</span><span class="txt">Паренхиматозным.</span></label><label class="opt"><input type="checkbox" name="q29" value="2"><span class="box"></span><span class="letter">в)</span><span class="txt">Зональным.</span></label></div></article><article class="q" data-n="30" data-correct="[0, 1, 4]"><h2><span class="num">30</span>Для строения молочной железы характерно:</h2><div class="opts"><label class="opt"><input type="checkbox" name="q30" value="0"><span class="box"></span><span class="letter">а)</span><span class="txt">Орган паренхиматозного дольчатого типа.</span></label><label class="opt"><input type="checkbox" name="q30" value="1"><span class="box"></span><span class="letter">б)</span><span class="txt">Сложная альвеолярная железа.</span></label><label class="opt"><input type="checkbox" name="q30" value="2"><span class="box"></span><span class="letter">в)</span><span class="txt">Простая трубчатая железа.</span></label><label class="opt"><input type="checkbox" name="q30" value="3"><span class="box"></span><span class="letter">г)</span><span class="txt">Секретирует по голокриновому типу.</span></label><label class="opt"><input type="checkbox" name="q30" value="4"><span class="box"></span><span class="letter">д)</span><span class="txt">Секретирует по апокриновому типу.</span></label></div></article><article class="q" data-n="31" data-correct="[1]"><h2><span class="num">31</span>Каким эпителием выстланы секреторные (концевые) отделы молочной железы?</h2><div class="opts"><label class="opt"><input type="checkbox" name="q31" value="0"><span class="box"></span><span class="letter">а)</span><span class="txt">Однослойным плоским.</span></label><label class="opt"><input type="checkbox" name="q31" value="1"><span class="box"></span><span class="letter">б)</span><span class="txt">Однослойным призматическим.</span></label><label class="opt"><input type="checkbox" name="q31" value="2"><span class="box"></span><span class="letter">в)</span><span class="txt">Многорядным мерцательным.</span></label></div></article><article class="q" data-n="32" data-correct="[0, 1]"><h2><span class="num">32</span>Какие гормоны стимулируют рост молочной железы в период полового созревания и при  беременности?</h2><div class="opts"><label class="opt"><input type="checkbox" name="q32" value="0"><span class="box"></span><span class="letter">а)</span><span class="txt">Эстрогены.</span></label><label class="opt"><input type="checkbox" name="q32" value="1"><span class="box"></span><span class="letter">б)</span><span class="txt">Прогестерон.</span></label><label class="opt"><input type="checkbox" name="q32" value="2"><span class="box"></span><span class="letter">в)</span><span class="txt">Фолликулостимулирующий.</span></label><label class="opt"><input type="checkbox" name="q32" value="3"><span class="box"></span><span class="letter">г)</span><span class="txt">Лактотропный.</span></label></div></article><article class="q" data-n="33" data-correct="[0, 1, 3]"><h2><span class="num">33</span>Как изменяется строение молочной железы при беременности?</h2><div class="opts"><label class="opt"><input type="checkbox" name="q33" value="0"><span class="box"></span><span class="letter">а)</span><span class="txt">Разрастаются мелкие выводные протоки.</span></label><label class="opt"><input type="checkbox" name="q33" value="1"><span class="box"></span><span class="letter">б)</span><span class="txt">Разрастаются концевые, секреторные отделы (альвеолы).</span></label><label class="opt"><input type="checkbox" name="q33" value="2"><span class="box"></span><span class="letter">в)</span><span class="txt">Увеличивается количество жировой ткани.</span></label><label class="opt"><input type="checkbox" name="q33" value="3"><span class="box"></span><span class="letter">г)</span><span class="txt">Уменьшается количество жировой ткани.</span></label></div></article><article class="q" data-n="34" data-correct="[3]"><h2><span class="num">34</span>Под действием какого гормона происходит синтез молока в лактоцитах?</h2><div class="opts"><label class="opt"><input type="checkbox" name="q34" value="0"><span class="box"></span><span class="letter">а)</span><span class="txt">Эстрогенов.</span></label><label class="opt"><input type="checkbox" name="q34" value="1"><span class="box"></span><span class="letter">б)</span><span class="txt">Прогестерона.</span></label><label class="opt"><input type="checkbox" name="q34" value="2"><span class="box"></span><span class="letter">в)</span><span class="txt">Лютеинизирующего.</span></label><label class="opt"><input type="checkbox" name="q34" value="3"><span class="box"></span><span class="letter">г)</span><span class="txt">Лактотропного.</span></label></div></article><article class="q" data-n="35" data-correct="[2]"><h2><span class="num">35</span>Под действием какого гормона происходит выделение молока при лактации?</h2><div class="opts"><label class="opt"><input type="checkbox" name="q35" value="0"><span class="box"></span><span class="letter">а)</span><span class="txt">Лактотропного.</span></label><label class="opt"><input type="checkbox" name="q35" value="1"><span class="box"></span><span class="letter">б)</span><span class="txt">Лютеинизирующего.</span></label><label class="opt"><input type="checkbox" name="q35" value="2"><span class="box"></span><span class="letter">в)</span><span class="txt">Окситоцина.</span></label><label class="opt"><input type="checkbox" name="q35" value="3"><span class="box"></span><span class="letter">г)</span><span class="txt">Соматотропного.</span></label></div></article><article class="q" data-n="36" data-correct="[2]"><h2><span class="num">36</span>В каких структурах молочной железы происходит образование молока?</h2><div class="opts"><label class="opt"><input type="checkbox" name="q36" value="0"><span class="box"></span><span class="letter">а)</span><span class="txt">Молочные синусы.</span></label><label class="opt"><input type="checkbox" name="q36" value="1"><span class="box"></span><span class="letter">б)</span><span class="txt">Междольковые молочные протоки.</span></label><label class="opt"><input type="checkbox" name="q36" value="2"><span class="box"></span><span class="letter">в)</span><span class="txt">Альвеолы.</span></label><label class="opt"><input type="checkbox" name="q36" value="3"><span class="box"></span><span class="letter">г)</span><span class="txt">Молочные ходы.</span></label></div></article><article class="q" data-n="37" data-correct="[2]"><h2><span class="num">37</span>Какие клетки обеспечивают выделение молока во внутридольковые молочные ходы?</h2><div class="opts"><label class="opt"><input type="checkbox" name="q37" value="0"><span class="box"></span><span class="letter">а)</span><span class="txt">Гладкие миоциты.</span></label><label class="opt"><input type="checkbox" name="q37" value="1"><span class="box"></span><span class="letter">б)</span><span class="txt">Лактоциты.</span></label><label class="opt"><input type="checkbox" name="q37" value="2"><span class="box"></span><span class="letter">в)</span><span class="txt">Миоэпителиальные клетки.</span></label><label class="opt"><input type="checkbox" name="q37" value="3"><span class="box"></span><span class="letter">г)</span><span class="txt">Миофибробласты.</span></label></div></article>
+    </div>
+    <footer>
+      Источник: «Компьютерные тесты по гистологии», тема 30 — яйцевод, матка, молочная железа.
+      <a href="Тест_женская_половая_2.docx" download>Скачать тест в Word</a>
+    </footer>
+  </section>
+
+  <section id="view-answers" hidden>
+    <div class="intro">
+      Правильные варианты отмечены <span class="legend">✔ зелёным</span>.
+    </div>
+    <div class="answers">
+      <article class="q" id="a1"><h2><span class="num">1</span>Для строения яйцеводов характерно:</h2><ul class="opts"><li><span class="letter">а)</span>Наличие слизистой, мышечной и адвентициальной оболочек.</li><li class="ok"><span class="letter">б)</span><span class="tick">✔</span> Наличие слизистой, мышечной и серозной оболочек.</li><li class="ok"><span class="letter">в)</span><span class="tick">✔</span> Мышечная оболочка состоит из 2 слоев гладких миоцитов.</li><li class="ok"><span class="letter">г)</span><span class="tick">✔</span> Слизистая оболочка состоит из однослойного призматического эпителия и собственной пластинки.</li></ul></article><article class="q" id="a2"><h2><span class="num">2</span>Каким эпителием выстланы яйцеводы?</h2><ul class="opts"><li><span class="letter">а)</span>Многослойным плоским.</li><li><span class="letter">б)</span>Однослойным кубическим.</li><li class="ok"><span class="letter">в)</span><span class="tick">✔</span> Однослойным призматическим реснитчатым.</li><li><span class="letter">г)</span>Однослойным плоским.</li></ul></article><article class="q" id="a3"><h2><span class="num">3</span>Чем отличается строение ампулы и воронки яйцевода?</h2><ul class="opts"><li class="ok"><span class="letter">а)</span><span class="tick">✔</span> Большим диаметром.</li><li class="ok"><span class="letter">б)</span><span class="tick">✔</span> Наличием подвижных фимбрий (отростков).</li><li><span class="letter">в)</span>Меньшим просветом.</li><li><span class="letter">г)</span>Отсутствием фимбрий.</li></ul></article><article class="q" id="a4"><h2><span class="num">4</span>Какие клетки обнаружены в эпителии яйцеводов?</h2><ul class="opts"><li><span class="letter">а)</span>Базальные.</li><li class="ok"><span class="letter">б)</span><span class="tick">✔</span> Реснитчатые.</li><li class="ok"><span class="letter">в)</span><span class="tick">✔</span> Секреторные.</li><li><span class="letter">г)</span>Бокаловидные.</li></ul></article><article class="q" id="a5"><h2><span class="num">5</span>Какие факторы способствуют продвижению яйцеклетки и зародыша по яйцеводам?</h2><ul class="opts"><li><span class="letter">а)</span>Сила тяжести.</li><li><span class="letter">б)</span>Хемотаксис.</li><li class="ok"><span class="letter">в)</span><span class="tick">✔</span> Перистальтические сокращения яйцевода.</li><li class="ok"><span class="letter">г)</span><span class="tick">✔</span> Мерцание ресничек эпителия яйцевода.</li><li class="ok"><span class="letter">д)</span><span class="tick">✔</span> Ток жидкости в сторону матки.</li></ul></article><article class="q" id="a6"><h2><span class="num">6</span>Укажите наружную оболочку яйцеводов:</h2><ul class="opts"><li><span class="letter">а)</span>Белочная.</li><li><span class="letter">б)</span>Адвентициальная.</li><li class="ok"><span class="letter">в)</span><span class="tick">✔</span> Серозная.</li><li><span class="letter">г)</span>Мышечная.</li></ul></article><article class="q" id="a7"><h2><span class="num">7</span>Для строения матки характерны следующие признаки:</h2><ul class="opts"><li class="ok"><span class="letter">а)</span><span class="tick">✔</span> Слоистый орган.</li><li><span class="letter">б)</span>Орган паренхиматозного типа.</li><li class="ok"><span class="letter">в)</span><span class="tick">✔</span> Эндометрий состоит из двух слоев.</li><li><span class="letter">г)</span>Имеется подслизистая основа.</li><li class="ok"><span class="letter">д)</span><span class="tick">✔</span> Имеются простые трубчатые железы.</li></ul></article><article class="q" id="a8"><h2><span class="num">8</span>Для менструальной фазы менструального цикла характерно:</h2><ul class="opts"><li><span class="letter">а)</span>Развитие желтого тела в яичнике.</li><li class="ok"><span class="letter">б)</span><span class="tick">✔</span> Резкое падение в крови уровня прогестерона вызывает сокращение спиральных артерий эндометрия.</li><li><span class="letter">в)</span>Происходит отторжение всего эндометрия.</li><li class="ok"><span class="letter">г)</span><span class="tick">✔</span> Происходит отторжение функционального слоя эндометрия.</li><li class="ok"><span class="letter">д)</span><span class="tick">✔</span> Базальный слой эндометрия сохраняется благодаря кровоснабжению из прямых артерий.</li></ul></article><article class="q" id="a9"><h2><span class="num">9</span>Для постменструальной (пролиферативной, фолликулярной) фазы полового цикла характерно:</h2><ul class="opts"><li><span class="letter">а)</span>Десквамация функционального слоя эндометрия.</li><li class="ok"><span class="letter">б)</span><span class="tick">✔</span> Восстановление функционального слоя эндометрия.</li><li><span class="letter">в)</span>Наличие желтого тела в яичнике.</li><li><span class="letter">г)</span>Секреция маточных желез.</li><li class="ok"><span class="letter">д)</span><span class="tick">✔</span> Рост фолликулов в яичнике.</li></ul></article><article class="q" id="a10"><h2><span class="num">10</span>Для  предменструальной (лютеиновой, секреторной)  фазы  менструального цикла характерно:</h2><ul class="opts"><li class="ok"><span class="letter">а)</span><span class="tick">✔</span> Расцвет желтого тела в яичнике.</li><li><span class="letter">б)</span>Регресс желтого тела в яичнике.</li><li class="ok"><span class="letter">в)</span><span class="tick">✔</span> Резкое увеличение толщины эндометрия, его кровоснабжения и размеров желез.</li><li class="ok"><span class="letter">г)</span><span class="tick">✔</span> Секреция маточных желез.</li><li><span class="letter">д)</span>Регенерация функционального слоя эндометрия.</li></ul></article><article class="q" id="a11"><h2><span class="num">11</span>В какую фазу менструального цикла эндометрий достигает максимальной толщины?</h2><ul class="opts"><li><span class="letter">а)</span>В менструальную.</li><li><span class="letter">б)</span>В постменструальную.</li><li><span class="letter">в)</span>Раннюю предменструальную.</li><li class="ok"><span class="letter">г)</span><span class="tick">✔</span> Позднюю предменструальную, секреторную.</li></ul></article><article class="q" id="a12"><h2><span class="num">12</span>Каким эпителием выстлан эндометрий?</h2><ul class="opts"><li><span class="letter">а)</span>Многослойным плоским неороговевающим.</li><li class="ok"><span class="letter">б)</span><span class="tick">✔</span> Однослойным призматическим реснитчатым.</li><li><span class="letter">в)</span>Однослойным кубическим.</li><li><span class="letter">г)</span>Каемчатым.</li></ul></article><article class="q" id="a13"><h2><span class="num">13</span>В какую фазу менструального цикла железы эндометрия максимально развиты и секретируют?</h2><ul class="opts"><li><span class="letter">а)</span>Менструальную.</li><li><span class="letter">б)</span>Позднюю постменструальную.</li><li class="ok"><span class="letter">в)</span><span class="tick">✔</span> Позднюю предменструальную.</li><li><span class="letter">г)</span>Раннюю предменструальную.</li></ul></article><article class="q" id="a14"><h2><span class="num">14</span>Что является причиной начала менструации?</h2><ul class="opts"><li><span class="letter">а)</span>Прекращение роста фолликулов и выделения эстрогенов.</li><li class="ok"><span class="letter">б)</span><span class="tick">✔</span> Гибель желтого тела и прекращение выделения им прогестерона.</li><li class="ok"><span class="letter">в)</span><span class="tick">✔</span> Спазм спиральных артерий эндометрия.</li><li class="ok"><span class="letter">г)</span><span class="tick">✔</span> Прекращение выделения лютеинизирующего гормона гипофиза.</li><li class="ok"><span class="letter">д)</span><span class="tick">✔</span> Прекращение секреции лю-либерина в гипоталамусе.</li></ul></article><article class="q" id="a15"><h2><span class="num">15</span>Недостаточное количество какого гормона даёт начало менструальной фазе?</h2><ul class="opts"><li><span class="letter">а)</span>Окситоцина.</li><li class="ok"><span class="letter">б)</span><span class="tick">✔</span> Прогестерона.</li><li><span class="letter">в)</span>Эстрогенов.</li><li><span class="letter">г)</span>Простогландинов.</li></ul></article><article class="q" id="a16"><h2><span class="num">16</span>Какая оболочка матки участвует в формировании плаценты?</h2><ul class="opts"><li class="ok"><span class="letter">а)</span><span class="tick">✔</span> Эндометрий.</li><li><span class="letter">б)</span>Периметрий.</li><li><span class="letter">в)</span>Миометрий.</li><li><span class="letter">г)</span>Все три оболочки.</li><li><span class="letter">д)</span>Эндометрий и миометрий.</li></ul></article><article class="q" id="a17"><h2><span class="num">17</span>В какие дни менструального цикла в яичнике наступает овуляция?</h2><ul class="opts"><li><span class="letter">а)</span>С 3-го  по 5 –й день.</li><li><span class="letter">б)</span>С 7-го по 10-й день.</li><li class="ok"><span class="letter">в)</span><span class="tick">✔</span> С 12-го по 17 день.</li><li><span class="letter">г)</span>С 24-го по 28-й день.</li></ul></article><article class="q" id="a18"><h2><span class="num">18</span>На какие сутки цикла растущий фолликул достигает стадии зрелого (третичного) фолликула?</h2><ul class="opts"><li><span class="letter">а)</span>К 7-м суткам.</li><li><span class="letter">б)</span>К 10-м суткам.</li><li class="ok"><span class="letter">в)</span><span class="tick">✔</span> К 14-м суткам.</li><li><span class="letter">г)</span>К 20-м суткам.</li><li><span class="letter">д)</span>К 28-м суткам.</li></ul></article><article class="q" id="a19"><h2><span class="num">19</span>На какую оболочку матки преимущественно действует прогестерон?</h2><ul class="opts"><li><span class="letter">а)</span>Мышечную.</li><li class="ok"><span class="letter">б)</span><span class="tick">✔</span> Слизистую.</li><li><span class="letter">в)</span>Серозную.</li></ul></article><article class="q" id="a20"><h2><span class="num">20</span>Какой гормон угнетает рост новых фолликулов в предменструальную фазу?</h2><ul class="opts"><li><span class="letter">а)</span>Эстрадиол.</li><li><span class="letter">б)</span>Фолликулостимулирующий гормон.</li><li class="ok"><span class="letter">в)</span><span class="tick">✔</span> Прогестерон.</li><li><span class="letter">г)</span>Пролактин.</li></ul></article><article class="q" id="a21"><h2><span class="num">21</span>Какой гормон стимулирует сокращение матки во время родов?</h2><ul class="opts"><li><span class="letter">а)</span>Эстрадиол.</li><li><span class="letter">б)</span>Прогестерон.</li><li><span class="letter">в)</span>Лютеотропный гормон.</li><li class="ok"><span class="letter">г)</span><span class="tick">✔</span> Окситоцин.</li></ul></article><article class="q" id="a22"><h2><span class="num">22</span>Какие гормоны яичников регулируют менструальный цикл?</h2><ul class="opts"><li><span class="letter">а)</span>Лактотропный.</li><li class="ok"><span class="letter">б)</span><span class="tick">✔</span> Эстрогены.</li><li class="ok"><span class="letter">в)</span><span class="tick">✔</span> Прогестерон.</li><li><span class="letter">г)</span>Фолликулостимулирующий.</li></ul></article><article class="q" id="a23"><h2><span class="num">23</span>Где находятся высший овуляторный центр?</h2><ul class="opts"><li><span class="letter">а)</span>В аркуатном и вентромедиальных ядрах гипоталамуса.</li><li class="ok"><span class="letter">б)</span><span class="tick">✔</span> В преоптической области гипоталамуса.</li><li><span class="letter">в)</span>В мозжечке.</li><li><span class="letter">г)</span>В промежуточной доле гипофиза.</li></ul></article><article class="q" id="a24"><h2><span class="num">24</span>Какие гормоны стимулируют восстановление эндометрия в постменструальный период?</h2><ul class="opts"><li><span class="letter">а)</span>Прогестерон.</li><li><span class="letter">б)</span>Фолликулостимулирующий.</li><li class="ok"><span class="letter">в)</span><span class="tick">✔</span> Эстрогены.</li><li><span class="letter">г)</span>Лютеинизирующий.</li></ul></article><article class="q" id="a25"><h2><span class="num">25</span>Под действием какого гормона происходит гипертрофия эндометрия в предменструальную фазу?</h2><ul class="opts"><li><span class="letter">а)</span>Фолликулостимулирующего.</li><li><span class="letter">б)</span>Эстрогенов.</li><li class="ok"><span class="letter">в)</span><span class="tick">✔</span> Прогестерона.</li><li><span class="letter">г)</span>Эстрадиола.</li></ul></article><article class="q" id="a26"><h2><span class="num">26</span>Как построено влагалище?</h2><ul class="opts"><li><span class="letter">а)</span>Это слоистый орган.</li><li><span class="letter">б)</span>Это паренхиматозный орган.</li><li class="ok"><span class="letter">в)</span><span class="tick">✔</span> Состоит из слизистой, мышечной и адвентициальной оболочек.</li><li><span class="letter">г)</span>Состоит из слизистой, мышечной и серозной оболочек.</li></ul></article><article class="q" id="a27"><h2><span class="num">27</span>Каким эпителием выстлано влагалище?</h2><ul class="opts"><li><span class="letter">а)</span>Многослойным плоским ороговевающим.</li><li class="ok"><span class="letter">б)</span><span class="tick">✔</span> Многослойным плоским неороговевающим.</li><li><span class="letter">в)</span>Однослойным призматическим.</li><li><span class="letter">г)</span>Многорядным мерцательным.</li></ul></article><article class="q" id="a28"><h2><span class="num">28</span>Из чего развивается эпителий молочной железы?</h2><ul class="opts"><li><span class="letter">а)</span>Из энтодермы.</li><li><span class="letter">б)</span>Сегментных ножек мезодермы.</li><li class="ok"><span class="letter">в)</span><span class="tick">✔</span> Кожной эктодермы.</li><li><span class="letter">г)</span>Париетального листка спланхнотома.</li></ul></article><article class="q" id="a29"><h2><span class="num">29</span>Каким органом по плану строения является молочная железа?</h2><ul class="opts"><li><span class="letter">а)</span>Слоистым.</li><li class="ok"><span class="letter">б)</span><span class="tick">✔</span> Паренхиматозным.</li><li><span class="letter">в)</span>Зональным.</li></ul></article><article class="q" id="a30"><h2><span class="num">30</span>Для строения молочной железы характерно:</h2><ul class="opts"><li class="ok"><span class="letter">а)</span><span class="tick">✔</span> Орган паренхиматозного дольчатого типа.</li><li class="ok"><span class="letter">б)</span><span class="tick">✔</span> Сложная альвеолярная железа.</li><li><span class="letter">в)</span>Простая трубчатая железа.</li><li><span class="letter">г)</span>Секретирует по голокриновому типу.</li><li class="ok"><span class="letter">д)</span><span class="tick">✔</span> Секретирует по апокриновому типу.</li></ul></article><article class="q" id="a31"><h2><span class="num">31</span>Каким эпителием выстланы секреторные (концевые) отделы молочной железы?</h2><ul class="opts"><li><span class="letter">а)</span>Однослойным плоским.</li><li class="ok"><span class="letter">б)</span><span class="tick">✔</span> Однослойным призматическим.</li><li><span class="letter">в)</span>Многорядным мерцательным.</li></ul></article><article class="q" id="a32"><h2><span class="num">32</span>Какие гормоны стимулируют рост молочной железы в период полового созревания и при  беременности?</h2><ul class="opts"><li class="ok"><span class="letter">а)</span><span class="tick">✔</span> Эстрогены.</li><li class="ok"><span class="letter">б)</span><span class="tick">✔</span> Прогестерон.</li><li><span class="letter">в)</span>Фолликулостимулирующий.</li><li><span class="letter">г)</span>Лактотропный.</li></ul></article><article class="q" id="a33"><h2><span class="num">33</span>Как изменяется строение молочной железы при беременности?</h2><ul class="opts"><li class="ok"><span class="letter">а)</span><span class="tick">✔</span> Разрастаются мелкие выводные протоки.</li><li class="ok"><span class="letter">б)</span><span class="tick">✔</span> Разрастаются концевые, секреторные отделы (альвеолы).</li><li><span class="letter">в)</span>Увеличивается количество жировой ткани.</li><li class="ok"><span class="letter">г)</span><span class="tick">✔</span> Уменьшается количество жировой ткани.</li></ul></article><article class="q" id="a34"><h2><span class="num">34</span>Под действием какого гормона происходит синтез молока в лактоцитах?</h2><ul class="opts"><li><span class="letter">а)</span>Эстрогенов.</li><li><span class="letter">б)</span>Прогестерона.</li><li><span class="letter">в)</span>Лютеинизирующего.</li><li class="ok"><span class="letter">г)</span><span class="tick">✔</span> Лактотропного.</li></ul></article><article class="q" id="a35"><h2><span class="num">35</span>Под действием какого гормона происходит выделение молока при лактации?</h2><ul class="opts"><li><span class="letter">а)</span>Лактотропного.</li><li><span class="letter">б)</span>Лютеинизирующего.</li><li class="ok"><span class="letter">в)</span><span class="tick">✔</span> Окситоцина.</li><li><span class="letter">г)</span>Соматотропного.</li></ul></article><article class="q" id="a36"><h2><span class="num">36</span>В каких структурах молочной железы происходит образование молока?</h2><ul class="opts"><li><span class="letter">а)</span>Молочные синусы.</li><li><span class="letter">б)</span>Междольковые молочные протоки.</li><li class="ok"><span class="letter">в)</span><span class="tick">✔</span> Альвеолы.</li><li><span class="letter">г)</span>Молочные ходы.</li></ul></article><article class="q" id="a37"><h2><span class="num">37</span>Какие клетки обеспечивают выделение молока во внутридольковые молочные ходы?</h2><ul class="opts"><li><span class="letter">а)</span>Гладкие миоциты.</li><li><span class="letter">б)</span>Лактоциты.</li><li class="ok"><span class="letter">в)</span><span class="tick">✔</span> Миоэпителиальные клетки.</li><li><span class="letter">г)</span>Миофибробласты.</li></ul></article>
+    </div>
+    <footer>
+      Источник: «Компьютерные тесты по гистологии», тема 30 — яйцевод, матка, молочная железа.
+      <a href="Тест_женская_половая_2.docx" download>Скачать тест в Word</a>
+    </footer>
+  </section>
+</main>
+
+<div class="bar">
+  <div class="bar-inner">
+    <div class="progress">
+      <div class="progress-text" id="progressText">Отвечено 0 из 37</div>
+      <div class="track"><div class="fill" id="fill"></div></div>
+    </div>
+    <div class="bar-actions">
+      <button class="btn" type="button" id="resetBtn">Сбросить</button>
+      <button class="btn primary" type="button" id="checkBtn">Проверить</button>
+    </div>
+  </div>
+</div>
+<script>
+var KEY='gist29-answers-v1';
+var state={};
+try{state=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){state={}}
+var qs=[].slice.call(document.querySelectorAll('#quiz .q'));
+var checkBtn=document.getElementById('checkBtn');
+var resetBtn=document.getElementById('resetBtn');
+var result=document.getElementById('result');
+var fill=document.getElementById('fill');
+var progressText=document.getElementById('progressText');
+
+function selected(q){
+  return [].slice.call(q.querySelectorAll('input:checked')).map(function(i){return +i.value});
+}
+function same(a,b){
+  if(a.length!==b.length)return false;
+  a=[].slice.call(a).sort();b=[].slice.call(b).sort();
+  for(var i=0;i<a.length;i++){if(a[i]!==b[i])return false}
+  return true;
+}
+function updateProgress(){
+  var answered=qs.filter(function(q){return selected(q).length>0}).length;
+  progressText.textContent='Отвечено '+answered+' из '+qs.length;
+  fill.style.width=(qs.length?answered/qs.length*100:0)+'%';
+}
+function save(){
+  var s={};
+  qs.forEach(function(q){
+    var v=selected(q);
+    if(v.length)s[q.getAttribute('data-n')]=v;
+  });
+  try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}
+}
+function restore(){
+  qs.forEach(function(q){
+    var n=q.getAttribute('data-n');
+    var v=state[n]||[];
+    [].slice.call(q.querySelectorAll('input')).forEach(function(i){
+      i.checked=v.indexOf(+i.value)>-1;
+    });
+  });
+  updateProgress();
+}
+function clearJudgement(){
+  qs.forEach(function(q){
+    q.classList.remove('judged','correct','partial','wrong');
+    [].slice.call(q.querySelectorAll('.opt')).forEach(function(l){
+      l.classList.remove('is-answer','is-wrong');
+    });
+    [].slice.call(q.querySelectorAll('input')).forEach(function(i){i.disabled=false});
+  });
+  result.className='result';
+  result.textContent='';
+  checkBtn.textContent='Проверить';
+  checkBtn.classList.add('primary');
+}
+function judge(){
+  clearJudgement();
+  var full=0, partial=0;
+  qs.forEach(function(q){
+    var answer=JSON.parse(q.getAttribute('data-correct'));
+    var sel=selected(q);
+    var opts=[].slice.call(q.querySelectorAll('.opt'));
+    opts.forEach(function(l,i){
+      var input=l.querySelector('input');
+      input.disabled=true;
+      if(answer.indexOf(i)>-1){l.classList.add('is-answer')}
+      if(input.checked&&answer.indexOf(i)===-1){l.classList.add('is-wrong')}
+    });
+    var hit=sel.filter(function(i){return answer.indexOf(i)>-1}).length;
+    if(same(sel,answer)){q.classList.add('judged','correct');full++}
+    else if(hit>0){q.classList.add('judged','partial');partial++}
+    else{q.classList.add('judged','wrong')}
+  });
+  var pct=Math.round(full/qs.length*100);
+  var cls=pct>=85?'good':pct>=60?'mid':'bad';
+  result.className='result show '+cls;
+  result.innerHTML='';
+  var s=document.createElement('p');s.className='score';s.textContent='Верно '+full+' из '+qs.length+' · '+pct+'%';
+  var h=document.createElement('p');h.className='hint';
+  h.textContent=pct>=85?'Отлично! Можно сдавать.':pct>=60?'Неплохо, но стоит повторить отмеченные ошибки.':'Нужно повторить тему — зелёным показаны правильные варианты.';
+  if(partial)h.textContent+=' Частично верных: '+partial+'.';
+  result.appendChild(s);result.appendChild(h);
+  checkBtn.textContent='Пройти заново';
+  result.scrollIntoView({behavior:'smooth',block:'center'});
+}
+qs.forEach(function(q){
+  q.addEventListener('change',function(){updateProgress();save()});
+});
+checkBtn.addEventListener('click',function(){
+  if(checkBtn.textContent==='Пройти заново'){reset()}
+  else{judge()}
+});
+resetBtn.addEventListener('click',reset);
+
+function reset(){
+  clearJudgement();
+  qs.forEach(function(q){
+    [].slice.call(q.querySelectorAll('input')).forEach(function(i){i.checked=false});
+  });
+  state={};try{localStorage.removeItem(KEY)}catch(e){}
+  updateProgress();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// вкладки
+var tabs=[].slice.call(document.querySelectorAll('.tab'));
+function show(view){
+  tabs.forEach(function(t){t.setAttribute('aria-selected',String(t.getAttribute('data-view')===view))});
+  document.getElementById('view-test').hidden=view!=='test';
+  document.getElementById('view-answers').hidden=view!=='answers';
+  document.querySelector('.bar').hidden=view!=='test';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+tabs.forEach(function(t){t.addEventListener('click',function(){show(t.getAttribute('data-view'))})});
+if(location.hash==='#answers'){show('answers')}
+
+restore();
+updateProgress();
+</script>
+</body>
+</html>
